@@ -36,8 +36,8 @@ treatment-plans/
 
 ## Web Stack & Local Development
 
-- **Toolchain**: `vite-plus@1.12` (Vite 8, Rolldown, Vitest 5, Oxlint, Oxfmt) + `pnpm@12`
-- **UI**: React 19 + TypeScript 7 + Tailwind CSS v4 + `lucide-react`
+- **Toolchain**: `vite-plus@1.12.0` (Vite 8.4.5, Rolldown 1.5.1, Vitest 5.1.2, Oxlint 1.99.0, Oxfmt 0.84.0, tsrs 7.1.0) + `pnpm@12.31.0` + Node.js `26` LTS (`.nvmrc`)
+- **UI**: React 19.3 + TypeScript 7.1 + Tailwind CSS 4.3 + `lucide-react` 1.96
 - **Interactive workbench (100% browser-local)**:
   1. Zero-tolerance Critical Gates auditor (no % score) with plan-type toggles & Markdown copy
   2. Absolute Effects (`ARR` / `NNT` / `ARI` / `NNH`) shared-decision calculator with 10×10 icon array
@@ -57,8 +57,8 @@ pnpm verify    # Run vp check && tsc --noEmit && vp test run && vp build
 
 ## Deployment (GitHub Pages)
 
-This repository includes `.github/workflows/deploy.yml` to build and deploy `./dist` with `pnpm` and `vite-plus`.
-Because the repository previously used legacy branch deployment from `main /`, switch **Settings → Pages → Build and deployment → Source** to **GitHub Actions** once pushed. Custom domain `clinical.ndjp.net` is preserved in both `CNAME` and `public/CNAME`.
+This repository deploys `./dist` via `.github/workflows/deploy.yml` using `actions/checkout@v7`, `pnpm/action-setup@v6`, `actions/setup-node@v7` (Node.js 26 LTS via `.nvmrc`), `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`.
+GitHub Pages is configured to build from **GitHub Actions** (`build_type: "workflow"`), with custom domain `clinical.ndjp.net` preserved in both `CNAME` and `public/CNAME`.
 
 ---
 
@@ -80,8 +80,9 @@ Because the repository previously used legacy branch deployment from `main /`, s
 
 ## 网站技术栈与常用命令
 
-- **构建工具链**：`vite-plus` + `pnpm`（集成 Vite 8 / Rolldown / Vitest 5 / Oxlint / Oxfmt）
-- **前端框架**：React 19 + TypeScript 7 + Tailwind CSS v4 + `lucide-react`
+- **构建工具链**：`vite-plus@1.12.0`（Vite 8.4.5 / Rolldown 1.5.1 / Vitest 5.1.2 / Oxlint 1.99.0 / Oxfmt 0.84.0 / tsrs 7.1.0）+ `pnpm@12.31.0` + Node.js `26` LTS（`.nvmrc`）
+- **前端框架**：React 19.3 + TypeScript 7.1 + Tailwind CSS 4.3 + `lucide-react` 1.96
+- **CI/CD Actions**：`checkout@v7`、`pnpm/action-setup@v6`、`setup-node@v7`、`upload-pages-artifact@v5`、`deploy-pages@v5`
 - **特性**：中英双语切换、深色/浅色临床阅读主题、10 大专科基线检索与 `†` 待复核筛选、5 大纯浏览器端交互式临床工作台、直连仓库 10 份 Markdown 源文件的实时预览与下载。
 
 ```bash
