@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Languages, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import type { Lang, Theme } from '../types/i18n';
 import { GitHubIcon } from './GitHubIcon';
 
@@ -105,38 +105,17 @@ export function Navbar({
             </kbd>
           </button>
 
-          <div
-            className="inline-flex rounded-full border border-[var(--rule-strong)] bg-[var(--folio)] p-0.5"
-            role="group"
-            aria-label={lang === 'zh' ? '语言切换' : 'Language switcher'}
+          <button
+            id="lang-toggle"
+            type="button"
+            onClick={() => onLangChange(lang === 'zh' ? 'en' : 'zh')}
+            aria-label={lang === 'zh' ? 'Switch to English' : '切换为中文'}
+            title={lang === 'zh' ? 'Switch to English' : '切换为中文'}
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--rule-strong)] bg-[var(--folio)] px-3 text-[11px] font-semibold text-[var(--ink-2)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
           >
-            <button
-              id="lang-zh"
-              type="button"
-              onClick={() => onLangChange('zh')}
-              aria-pressed={lang === 'zh'}
-              className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                lang === 'zh'
-                  ? 'bg-[var(--ink)] text-[var(--folio)]'
-                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              中
-            </button>
-            <button
-              id="lang-en"
-              type="button"
-              onClick={() => onLangChange('en')}
-              aria-pressed={lang === 'en'}
-              className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                lang === 'en'
-                  ? 'bg-[var(--ink)] text-[var(--folio)]'
-                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              EN
-            </button>
-          </div>
+            <Languages className="h-3.5 w-3.5" />
+            <span>{lang === 'zh' ? 'EN' : '中文'}</span>
+          </button>
 
           <button
             id="theme-toggle"
