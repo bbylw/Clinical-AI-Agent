@@ -1,655 +1,132 @@
-# Specialty-Specific Treatment Plan Guidelines
+# Specialty Plans
 
-## Overview
+> Checked 2026-12-27; **†** marks items not re-checked. Confirm every number live before printing it.
 
-This reference provides detailed guidelines for developing treatment plans specific to each of the six template types: general medical, rehabilitation, mental health, chronic disease management, perioperative, and pain management. Each section includes specialty-specific considerations, clinical pearls, and best practices.
+## Contents
 
-## Concise Documentation Examples by Specialty
-
-### Foundation Medicine Model: Concise vs. Verbose
-
-**PRINCIPLE**: Focus on actionable information; eliminate redundancy; use bullet points and short paragraphs.
-
-### General Medical - Diabetes Example
-
-**VERBOSE (Avoid)**:
-> "Patient education was provided on the pathophysiology of Type 2 Diabetes Mellitus, including detailed explanation of insulin resistance, pancreatic beta-cell dysfunction, and the progressive nature of the disease. The patient was educated about the various potential complications of diabetes including microvascular complications such as diabetic retinopathy which can lead to blindness, diabetic nephropathy which can progress to end-stage renal disease requiring dialysis, and diabetic neuropathy which can cause pain and sensory loss. Additionally, macrovascular complications were discussed including increased risk of myocardial infarction, stroke, and peripheral arterial disease."
-
-**CONCISE (Preferred - 75% shorter)**:
-> "Key Education: Disease understanding, micro/macrovascular complication risks, self-monitoring techniques (glucose, BP), medication timing, diet basics, exercise safety, sick day management. Critical warnings: Hypoglycemia (shakiness, confusion - treat with 15g carbs), severe hyperglycemia >300 (call office), chest pain/stroke symptoms (911)."
-
-### Mental Health - Depression Example
-
-**VERBOSE (Avoid)**:
-> "The patient will participate in individual psychotherapy sessions utilizing Cognitive Behavioral Therapy techniques. Sessions will be scheduled on a weekly basis for a duration of 50 minutes each. The therapist will work with the patient to identify negative thought patterns, challenge cognitive distortions, develop behavioral activation strategies, and build coping skills for managing depressive symptoms."
-
-**CONCISE (Preferred - 60% shorter)**:
-> "CBT weekly × 16 sessions (50 min) focusing on: identifying/challenging negative thoughts, behavioral activation, coping skills development. Goals: PHQ-9 <10, return to work, 3 effective stress management strategies."
-
-### Rehabilitation - Post-Stroke Example
-
-**VERBOSE (Avoid)**:
-> "Expected outcomes include improvement in upper extremity function with anticipated achievement of the ability to perform self-care activities including bathing, dressing, and grooming with minimal assistance or independently. The patient is expected to demonstrate improved ambulation capabilities with progression from wheelchair mobility to ambulation with a rolling walker under supervision, with eventual goal of independent ambulation with a straight cane for distances up to 300 feet."
-
-**CONCISE (Preferred - 70% shorter)**:
-> "Expected outcomes (8 weeks): Independent ADLs with adaptive equipment, ambulation 300+ feet with walker/supervision, stair negotiation with handrail, safe home discharge. Timeline: Week 2 - transfers with supervision; Week 4 - ambulate 150 feet; Week 8 - community ambulation, discharge ready."
-
-### Perioperative - Laparoscopic Surgery Example
-
-**VERBOSE (Avoid)**:
-> "Postoperative pain management will utilize a multimodal approach to analgesia in order to minimize opioid consumption and reduce the risk of opioid-related adverse effects including nausea, vomiting, constipation, and respiratory depression. The multimodal regimen will include scheduled acetaminophen administered at a dose of 1000 milligrams every 6 hours, ibuprofen 600 milligrams every 6 hours as needed, and opioid analgesics reserved for breakthrough pain only."
-
-**CONCISE (Preferred - 65% shorter)**:
-> "Multimodal analgesia: Acetaminophen 1000mg Q6H scheduled, ibuprofen 600mg Q6H PRN, opioids for breakthrough only. Goal: Pain <4/10, minimize opioid use, early mobilization."
-
-### Key Principles for Concise Documentation
-
-1. **Use abbreviations appropriately**: Q6H, PRN, ADLs, BP (define on first use if uncommon)
-2. **Bullet points over paragraphs**: Easier to scan, more actionable
-3. **Combine related information**: Group similar items together
-4. **Eliminate filler words**: "The patient will...", "It is anticipated that..."
-5. **Focus on "what, when, why"**: Action, timing, rationale in minimal words
-6. **Use tables for complex data**: Medication lists, monitoring schedules
-7. **Prioritize critical information**: Safety warnings, emergency actions
-
-## 1. General Medical Treatment Plans
-
-### Applicable Conditions
-- Chronic diseases: Diabetes, hypertension, heart failure, COPD, asthma
-- Common acute conditions requiring structured follow-up
-- Primary care management of stable chronic conditions
-
-### Key Assessment Components
-
-**Baseline Status**:
-- Vital signs, BMI, functional status
-- Disease-specific metrics (HbA1c, BP, lipids, PFTs)
-- Comorbidity assessment
-- Medication reconciliation
-- Social determinants of health screening
-
-**Disease Severity Staging**:
-- Use validated staging systems when available
-- Examples: CKD stages 1-5, GOLD COPD stages I-IV, NYHA heart failure classes I-IV, ADA diabetes complications
-- Document severity to guide treatment intensity
-
-### Treatment Goal Specifics
-
-**Guideline-Based Targets**:
-- HbA1c <7% for most diabetics (<8% if elderly, limited life expectancy) — ADA 2026
-- BP <130/80 mmHg for most (encouraged <120/80 if tolerated); <140/90 for elderly 80+/frail — AHA/ACC 2025
-- LDL-C: ASCVD very high risk <55 mg/dL, ASCVD not very high risk <70 mg/dL, primary prevention high risk <70 mg/dL, moderate risk <100 mg/dL — ACC/AHA 2026 / ESC/EAS 2025
-- Use individualized targets based on patient factors, tolerance, frailty, and life expectancy
-
-**Functional Goals**:
-- Maintain independence in ADLs
-- Return to work if applicable
-- Engage in valued activities
-- Quality of life improvement
-
-### Pharmacotherapy Considerations
-
-**Polypharmacy Management**:
-- Consider deprescribing when possible (Beers Criteria for elderly)
-- Medication reconciliation at each visit
-- Simplify regimens (once-daily dosing, combination pills)
-- Address adherence barriers (cost, side effects, complexity)
-
-**Drug-Disease Interactions**:
-- Avoid NSAIDs if CKD, heart failure
-- Caution with metformin if eGFR <30
-- Beta-blockers contraindicated in severe COPD/asthma (use cardioselective if needed)
-
-### Monitoring Schedules by Condition
-
-**Diabetes**:
-- HbA1c every 3 months if not at goal, every 6 months if stable
-- Annual: dilated eye exam, foot exam, urine ACR, lipids
-- Each visit: BP, weight, medication adherence
-
-**Hypertension**:
-- Home BP monitoring (HBPM) - most accurate, average of multiple readings
-- Office BP at each visit
-- Labs (BMP for K+, creatinine) 1-2 weeks after ACE/ARB initiation, then annually
-
-**Heart Failure**:
-- Daily weights (report gain >2-3 lbs in 2 days)
-- BNP/NT-proBNP when clinically changing
-- Echo annually or if EF change suspected
-- Medication titration every 2 weeks during optimization phase
-
-### Primary Care Integration
-
-**Preventive Care**:
-- Include age-appropriate cancer screenings
-- Vaccination schedule (flu, pneumococcal, zoster, COVID)
-- Lifestyle counseling (tobacco, alcohol, diet, exercise)
-
-**Chronic Disease Management Models**:
-- Chronic Care Model components: Self-management support, delivery system redesign, clinical information systems, decision support
-- Team-based care: Involvement of nurses, pharmacists, dietitians, care coordinators
+1. Perioperative
+2. Pain
+3. Mental health
+4. Rehabilitation
+5. Multimorbidity
 
 ---
 
-## 2. Rehabilitation Treatment Plans
+## 1. Perioperative
 
-### Applicable Settings
-- Post-acute inpatient rehabilitation
-- Outpatient PT/OT/SLP
-- Home health therapy
-- Skilled nursing facility rehabilitation
+Main source: [AHA/ACC 2024 perioperative guideline](https://www.jacc.org/doi/10.1016/j.jacc.2024.06.013). Every plan states urgency, surgical risk, functional capacity (DASI), and a **continue / hold / restart** line for each medicine. The surgeon, anesthesiologist and prescriber make the final call.
 
-### Key Assessment Components
+### Risk
+- RCRI factors: high-risk surgery, ischemic heart disease, heart failure, stroke or TIA, insulin-treated diabetes, creatinine >2 mg/dL. **Give the number of factors.** Quote a percentage only with its source cohort, because published event rates differ widely.
+- Do a stress test only if it would be done without the surgery.
+- Assess frailty, cognition and delirium risk at age ≥65.
+- VTE prophylaxis: use a validated score for the type of surgery, and balance it against bleeding †.
 
-**Functional Assessments (use validated tools)**:
-- **FIM** (Functional Independence Measure): 18 items, 7-point scale, 126 total - most widely used
-- **Barthel Index**: 10 ADLs, 100-point scale - simpler than FIM
-- **Berg Balance Scale**: 14 tasks, 56 points - fall risk (score <45 = high risk)
-- **6-Minute Walk Test**: Distance walked in 6 minutes - cardiopulmonary endurance
-- **Timed Up and Go (TUG)**: Time to stand, walk 3 meters, turn, return, sit - fall risk (>12 sec = high risk)
-- **9-Hole Peg Test**: Upper extremity fine motor speed
-- **ROM**: Goniometric measurement for each joint
-- **Manual Muscle Testing**: 0-5 scale (0=no contraction, 5=normal strength)
+### Medicines
 
-**ICF Framework Goals**:
-- **Body Functions/Structures**: Impairments (ROM, strength, balance)
-- **Activity**: Task performance (walk 150 feet, dress independently)
-- **Participation**: Life roles (return to work, community engagement)
+| Medicine | Plan |
+|---|---|
+| Beta-blocker, long-term | **Continue** (Class 1, B-NR) |
+| Beta-blocker, new | Only for a separate indication, optimally >7 days before (2b). **Never start on the day of surgery (3: Harm, B-R)** |
+| ACE inhibitor or ARB for hypertension | Omitting it 24 h before *may* help in selected patients with controlled BP having elevated-risk surgery (2b, B-R). Stop-or-Not RCT: death or major complications 22% either way; intraoperative hypotension 54% if continued vs 41% if stopped ([JAMA 2024](https://jamanetwork.com/journals/jama/fullarticle/10.1001/jama.2024.17123)) |
+| RAAS inhibitor for HFrEF | Continuing is reasonable (2a, C-EO) |
+| Statin | Continue |
+| SGLT2 inhibitor | Stop **3 days** before, **4 days** for ertugliflozin (Class 1). [UK 2025 consensus](https://associationofanaesthetists-publications.onlinelibrary.wiley.com/doi/10.1111/anae.16541): omit only the day before and the day itself; follow local policy. Restart when eating normally. After emergency surgery, watch for ketoacidosis with normal glucose |
+| GLP-1 RA or dual agonist | No single standard. US multisociety 2024: continue unless risk is raised (dose escalation, high dose, weekly form, GI symptoms, gastroparesis); if raised, 24 h liquid diet, gastric ultrasound or rapid sequence induction, and shared decision on holding (daily form: that day; weekly form: 1 week). UK, SPAQI and ANZCA 2025 favour continuing, with differing diet rules; ESAIC 2025 favours holding ([comparison](https://www.bjanaesthesia.org.uk/article/S0007-0912(26)00054-1/fulltext)). **Follow the anesthesia team's protocol, and plan glucose control if held** |
+| Metformin † | Hold on the day; restart when eating and kidney function is stable |
+| Basal insulin | Reduce analog to 75–80% of dose, NPH to 50% (ADA 2027). **Type 1 diabetes: never stop**; the reduction may not suit everyone |
+| Warfarin | Usually stop 5 days before †. **No bridging for most patients**; only for the highest clot risk |
+| DOAC | Usually stop 1 day (low or moderate bleeding risk) or 2 days (high) before, longer for dabigatran with reduced kidney function †. No bridging. Neuraxial anesthesia needs longer |
+| Aspirin | Prior PCI: continue if possible. Coronary disease without PCI: selected patients only (2b). Primary prevention: stop. Do not start it for surgery |
+| P2Y12 inhibitor | Involve cardiology. Elective surgery needing interruption within 30 days of a stent is harmful |
+| Long-term corticosteroid | Continue; decide on stress dosing † |
+| Opioid use disorder treatment | Usually continue buprenorphine or methadone; plan with the prescriber † |
 
-### Rehabilitation Goals Specifics
+### Glucose
+Elective A1C goal <8% within 3 months (ADA 2027, C), but **do not postpone surgery on A1C alone**. Keep glucose 100–180 mg/dL (E).
 
-**Goal Levels**:
-1. **Impairment Goals**: Increase knee ROM 90→110°, improve MMT 3/5→4/5
-2. **Activity Goals**: Ambulate 300 feet with walker, transfer bed-chair independently
-3. **Participation Goals**: Return to work, resume hobbies, live independently
+### Recovery †
+Clear fluids until 2 hours before, unless gastric emptying is delayed; opioid-sparing analgesia; prevention of nausea, hypothermia and delirium; early eating, walking and catheter removal. Check kidney function, ulcer and bleeding risk before scheduling an NSAID.
 
-**Assistance Levels** (document current and goal):
-- I = Independent
-- SV = Supervision (cues, no physical assist)
-- CG = Contact Guard (hands close, no assist)
-- Min A = Minimal Assist (patient does 75%+)
-- Mod A = Moderate Assist (patient does 50-74%)
-- Max A = Maximal Assist (patient does 25-49%)
-- Total A = Total Assist (patient does <25%)
-
-### Therapy Interventions
-
-**Physical Therapy**:
-- Therapeutic exercise dose: Specify sets, reps, resistance, frequency
-- Gait training: Distance, assistive device, supervision level
-- Balance training: Static, dynamic, perturbation-based
-- Modalities: Heat, ice, TENS, E-stim - adjuncts only, not primary intervention
-
-**Occupational Therapy**:
-- ADL training: Use of adaptive equipment (reacher, sock aid, built-up utensils)
-- Upper extremity strengthening: Functional tasks, fine motor activities
-- Cognitive retraining: Memory strategies, attention training, executive function
-
-**Speech-Language Pathology**:
-- Dysphagia: Diet texture modifications (IDDSI levels), swallow strategies (chin tuck, multiple swallows)
-- Aphasia therapy: Constraint-induced language therapy, semantic feature analysis
-- Dysarthria: Articulation drills, rate control, augmentative communication
-
-### Home Exercise Program (HEP)
-
-**Essentials**:
-- Illustrated handout with pictures/descriptions
-- Specific dosage (e.g., "2 sets x 10 reps, daily")
-- Progression criteria
-- Safety precautions
-- Patient/caregiver demonstrates understanding
-
-### DME and Environmental Modifications
-
-**Common DME**:
-- Ambulation: Walker, cane, crutches (specify type, e.g., front-wheeled walker)
-- Bathroom: Raised toilet seat, shower chair, grab bars
-- Dressing: Reacher, sock aid, long shoe horn, button hook, elastic laces
-- Mobility: Hospital bed, wheelchair (if needed)
-
-**Home Modifications**:
-- Ramp for stairs
-- Stair lift if multiple levels
-- Remove scatter rugs (fall hazard)
-- Improve lighting
-- Rearrange for accessibility
-
-### Discharge Planning
-
-**Discharge Criteria**:
-- Functional plateau reached or goals met
-- Safe for discharge setting
-- Patient/caregiver educated
-- DME obtained and home modifications complete
-- Follow-up arranged
-
-**Discharge Destination**:
-- Home with outpatient therapy
-- Home with home health
-- Skilled nursing facility
-- Long-term acute care hospital (if medically complex)
+**Discharge plan**: restart date for each held medicine, analgesia with a stop date, wound and VTE red flags, contact, follow-up.
 
 ---
 
-## 3. Mental Health Treatment Plans
+## 2. Pain
 
-### Applicable Conditions
-- Major depressive disorder, dysthymia
-- Anxiety disorders (GAD, panic, social anxiety, specific phobias)
-- Bipolar disorder
-- Schizophrenia and psychotic disorders
-- PTSD and trauma-related disorders
-- Eating disorders
-- Substance use disorders
-- Personality disorders
+### Assess
+Classify as nociceptive, neuropathic, nociplastic or mixed. Screen for red flags (cancer, infection, fracture, cauda equina syndrome, progressive weakness). Measure interference with life (PEG or BPI) beside intensity. Ask about mood, sleep, work and substance use.
 
-### Key Assessment Components
+### Treat by Type
+- **Chronic low back pain** †: education, exercise and staying active, and psychological treatment come first (WHO 2023, NICE NG59). An oral NSAID may help when it is safe. Avoid gabapentinoids for non-radicular pain.
+- **Osteoarthritis** †: exercise, weight loss if appropriate, topical NSAID for the knee, then an oral NSAID if safe.
+- **Neuropathic pain**: [NeuPSIG 2025](https://www.thelancet.com/journals/laneur/article/PIIS1474-4422(25)00068-7/fulltext). Benefits are modest.
 
-**Diagnostic Assessment**:
-- Meet DSM-5 criteria for diagnosis
-- Symptom severity assessment (use validated scales)
-- Functional impairment (work, relationships, self-care)
-- Psychiatric history (prior episodes, treatments, hospitalizations)
-- Substance use assessment (AUDIT, DAST)
-- Trauma history
-- Family psychiatric history
+| Line | Treatment | NNT (95% CI) | NNH, stopping for side effects | Certainty |
+|---|---|---|---|---|
+| First (strong) | Tricyclic antidepressant | 4.6 (3.2–7.7) | 17.1 | Moderate |
+| First (strong) | SNRI | 7.4 (5.6–10.9) | 13.9 | Moderate |
+| First (strong) | Gabapentin or pregabalin | 8.9 (7.4–11.1) | 26.2 | Moderate |
+| Second (weak) | Capsaicin 8% patch | 13.2 (7.6–50.8) | 1,129 | Moderate |
+| Second (weak) | Lidocaine 5% plaster | 14.5 (7.8–108.2) | 178 | Very low |
+| Third (weak) | Opioids, including tramadol | 5.9 (4.1–10.7) | 15.4 | Low |
 
-**Validated Assessment Tools**:
-- **PHQ-9**: Depression severity (0-27, scores ≥10 indicate moderate-severe depression)
-- **GAD-7**: Anxiety severity (0-21, scores ≥10 indicate moderate-severe anxiety)
-- **MDQ** (Mood Disorder Questionnaire): Bipolar screening
-- **PC-PTSD-5**: PTSD screening, then full PCL-5 if positive
-- **AUDIT**: Alcohol use (0-40, ≥8 indicates hazardous drinking)
-- **PHQ-15**: Somatic symptoms
-- **WHODAS 2.0**: Functional disability
+  No first-line class is proven better head-to-head, so choose by comorbidity. Avoid tricyclics in older adults and cardiac conduction disease. Topical treatment can come first in frail or multimorbid patients. **Gabapentinoid plus opioid raises the risk of drug-related death.** Adjust gabapentinoids for kidney function.
+- **Chronic primary pain** †: exercise and psychological therapy; do not start opioids or gabapentinoids (NICE NG193).
 
-**Risk Assessment**:
-- **Suicide Risk**: Use Columbia Suicide Severity Rating Scale (C-SSRS)
-  - Ideation (passive, active, plan, intent)
-  - Protective factors (reasons for living, social support)
-  - Risk factors (prior attempts, impulsivity, access to means)
-- **Violence/Homicide Risk**: History of violence, current ideation, access to weapons
+### Procedures
+- **Chronic (≥3 months) non-cancer spine pain**: the [BMJ 2025 guideline](https://www.bmj.com/content/388/bmj-2024-079970) makes **strong recommendations against** epidural injection, joint-targeted and intramuscular injection, and radiofrequency ablation, for axial and radicular pain, because they relieve pain little or no more than sham. Some specialty societies disagree †; say so if the patient is offered one. It does not cover acute pain, cancer or inflammatory arthropathy.
+- **Spinal cord stimulation for low back pain**: probably no better than placebo at 6 months (moderate certainty) with surgical complications ([Cochrane 2023](https://www.cochrane.org/evidence/CD014789_spinal-cord-stimulation-low-back-pain)). Evidence for other indications needs its own search.
 
-### Treatment Goals Specifics
-
-**Symptom Goals**:
-- Reduction in standardized scale scores (e.g., PHQ-9 from 18→<10→<5 for remission)
-- Specific symptom targets (sleep 7 hours, reduce panic attacks from 3/week→0)
-
-**Functional Goals**:
-- Return to work/school
-- Resume social activities
-- Improve relationships
-- Self-care independence
-
-**Recovery-Oriented Goals**:
-- Personal meaning and purpose
-- Hope and empowerment
-- Social connections and community integration
-- Independent living
-
-### Evidence-Based Psychotherapies
-
-**Depression**:
-- **CBT**: 12-16 sessions, homework between sessions
-- **Behavioral Activation**: Focus on increasing rewarding activities
-- **Interpersonal Therapy (IPT)**: 12-16 sessions, focus on relationships
-- **Problem-Solving Therapy**: Brief (6-8 sessions), structured approach
-
-**Anxiety**:
-- **CBT with exposure**: Gold standard for anxiety disorders
-- **Panic Control Therapy**: Interoceptive exposure, cognitive restructuring
-- **Social skills training**: For social anxiety
-
-**PTSD**:
-- **Prolonged Exposure (PE)**: 8-15 sessions, imaginal and in vivo exposure
-- **Cognitive Processing Therapy (CPT)**: 12 sessions, challenge trauma-related cognitions
-- **EMDR** (Eye Movement Desensitization and Reprocessing): Alternative, less evidence than PE/CPT
-
-**Bipolar**:
-- **Family-Focused Therapy**: Psychoeducation, communication, problem-solving
-- **Interpersonal and Social Rhythm Therapy**: Stabilize daily routines, sleep
-
-**Borderline Personality Disorder**:
-- **DBT** (Dialectical Behavior Therapy): 1 year program, individual + group + phone coaching
-- Skills: Mindfulness, distress tolerance, emotion regulation, interpersonal effectiveness
-
-### Psychopharmacology Specifics
-
-**Antidepressants**:
-- First-line: SSRIs (sertraline, escitalopram, fluoxetine)
-- 2-4 weeks for initial response, 6-8 weeks for full effect
-- Titrate after 2-4 weeks if partial response
-- Switch if no response after full trial
-- Augmentation strategies if partial response (second antidepressant, atypical antipsychotic, lithium)
-- Continue 6-12 months after remission (longer if recurrent)
-
-**Antipsychotics**:
-- First-generation (typical): Haloperidol - high EPS risk, use second-generation preferred
-- Second-generation (atypical): Risperidone, olanzapine, quetiapine, aripiprazole, lurasidone
-- Monitoring: Metabolic syndrome (weight, glucose, lipids), EPS, prolactin, QTc
-
-**Mood Stabilizers**:
-- Lithium: Narrow therapeutic window, monitor levels (0.6-1.2 mEq/L), TSH, renal function
-- Valproic acid: Monitor levels, LFTs, CBC (thrombocytopenia)
-- Lamotrigine: Titrate slowly (risk of Stevens-Johnson syndrome if too fast)
-
-### Safety Planning
-
-**Essential for All Mental Health Plans**:
-- Warning signs (thoughts, feelings, behaviors)
-- Internal coping strategies
-- Social support contacts
-- Professional contacts (therapist, psychiatrist, crisis line)
-- Means restriction (firearms removed, medications limited)
-- Reason for living
-
-**Crisis Resources**:
-- 988 Suicide & Crisis Lifeline
-- Crisis Text Line (text HOME to 741741)
-- Local mobile crisis team
-- Emergency department
+### Opioids for Chronic Pain — [CDC 2022](https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm)
+- Consider only when expected benefit for pain **and function** outweighs risk. Agree on goals and how to stop before starting. Use immediate-release and the lowest effective dose.
+- **Pause and reassess before reaching 50 MME/day**: many patients gain nothing more while risk rises. It is a caution point, not a hard limit, and the 2022 guideline warns against rigid dose limits.
+- Review within 1–4 weeks of starting or increasing, then regularly. Check the PDMP at the start and at least every 3 months. *Consider* toxicology testing at least yearly, and plan the response to a result before ordering.
+- Offer naloxone, especially at ≥50 MME/day, with a benzodiazepine, sleep apnea, prior overdose or substance use disorder.
+- **Tapering**: only when risks outweigh benefits, and with the patient. About **10% per month or slower** after a year or more of use. Never stop abruptly or taper fast unless overdose is imminent. Warn about lost tolerance.
+- Opioid use disorder: offer or arrange buprenorphine or methadone. Do not dismiss the patient.
+- These rules do not apply to cancer pain, sickle cell disease, palliative or end-of-life care.
 
 ---
 
-## 4. Chronic Disease Management Plans
+## 3. Mental Health
 
-### Multiple Comorbidities Management
+### Assess
+- Confirm the diagnosis clinically. PHQ-9 and GAD-7 screen and track severity; they do not diagnose.
+- Ask about past mania or hypomania **before an antidepressant**, plus psychosis, substance use, trauma, pregnancy, medical causes and current medicines.
+- **Suicide**: ask directly about thoughts, plan, intent, means and past attempts. C-SSRS can structure the questions, but **do not use a score or a low/medium/high label to predict suicide or decide care** (NICE NG225). Write a formulation of needs and safety.
+- **Safety plan**: written with the person. Warning signs, own coping steps, places and people for distraction, people who can help, professional and crisis contacts, and reducing access to lethal means. Active intent needs emergency care.
 
-**Common Clusters**:
-- Cardiometabolic: Diabetes + hypertension + hyperlipidemia + obesity
-- Cardiopulmonary: Heart failure + COPD
-- Renal-cardiovascular: CKD + hypertension + diabetes
-- Mental-physical: Depression + chronic pain + chronic disease
-
-### Prioritization Strategies
-
-**When Multiple Goals Compete**:
-1. **Life-threatening issues first**: Unstable angina, uncontrolled heart failure
-2. **High-impact, modifiable conditions**: Diabetes with HbA1c 10% (significant reduction possible)
-3. **Synergistic treatments**: Medications that help multiple conditions (SGLT2i for diabetes + heart failure + CKD)
-4. **Patient priorities**: What matters most to patient
-
-### Medication Optimization for Multimorbidity
-
-**Synergistic Medications** (dual/triple benefit):
-- **SGLT2 inhibitors**: Diabetes + heart failure + CKD
-- **ACE inhibitors/ARBs**: Hypertension + diabetes (renal protection) + heart failure
-- **Beta-blockers**: Hypertension + heart failure + CAD
-- **Statins**: Hyperlipidemia + ASCVD prevention + diabetes
-- **GLP-1 agonists**: Diabetes + weight loss + cardiovascular benefit
-
-**Deprescribing**:
-- Identify medications with limited benefit (e.g., strict glycemic control in limited life expectancy)
-- Discontinue medications with more harm than benefit
-- Simplify regimens (reduce pill burden)
-
-### Care Coordination
-
-**Team-Based Care**:
-- Primary care coordinates
-- Specialists co-manage (cardiologist for HF, endocrinologist for diabetes)
-- Care coordinator facilitates (schedules, education, barrier identification)
-- Pharmacist reviews medications, optimizes therapy
-- Dietitian provides medical nutrition therapy
-- Social worker addresses social needs
-
-**Communication**:
-- Shared EHR when possible
-- Care plan accessible to all team members
-- Medication reconciliation after specialist visits
-- Regular team meetings or e-consultations
-
-### Population Health Integration
-
-**Registry Management**:
-- Identify patients due for care (HbA1c testing, diabetic eye exam)
-- Outreach for overdue preventive care
-- Risk stratification (high-utilizers, complex patients)
-
-**Transition Management**:
-- Hospital discharge follow-up within 7 days
-- Medication reconciliation post-discharge
-- Red flags review
-- Escalation plan if decompensating
+### Treat
+- **Depression, mild or less severe**: guided self-help, CBT, behavioural activation or exercise first. An antidepressant is an option if the patient prefers it.
+- **Depression, moderate to severe**: CBT, an antidepressant, or both, by preference. Review at about 2 weeks, or at **1 week for ages 18–25 or with suicide concern** (NICE NG222). If there is no improvement by 4 weeks at an adequate dose, check adherence and diagnosis, then change the plan †.
+- **Continue** the antidepressant for 6–12 months after remission, or 2 years or more with risk factors for recurrence (CANMAT 2023). **Taper over weeks to months** and explain withdrawal versus relapse.
+- **Anxiety disorders** †: CBT with exposure, or an SSRI or SNRI. Avoid long-term benzodiazepines.
+- **PTSD** †: trauma-focused therapy (prolonged exposure, cognitive processing therapy or EMDR) before medicine. Avoid benzodiazepines.
+- **Bipolar disorder**: mood stabilizer or suitable antipsychotic; avoid antidepressant monotherapy in bipolar I †. **Lithium** †: level, kidney function, thyroid and calcium; sick-day advice. **Valproate**: see the restriction in [clinical_guidelines_baseline.md](clinical_guidelines_baseline.md), section 10. **Lamotrigine** †: slow titration, halve the pace with valproate, and stop for rash.
+- **Psychosis** †: antipsychotic with metabolic, movement, prolactin and QT monitoring; clozapine after two adequate trials fail; family intervention and early-intervention services.
 
 ---
 
-## 5. Perioperative Care Plans
+## 4. Rehabilitation
 
-### Preoperative Risk Assessment
-
-**Cardiac Risk** (Revised Cardiac Risk Index - RCRI):
-- High-risk surgery, ischemic heart disease, heart failure, CVD, diabetes on insulin, creatinine >2
-- 0 points = <1% risk, 1 point = 1%, 2 points = 2.4%, ≥3 points = 5.4% risk of cardiac event
-
-**If High Risk**: Consider further testing (stress test, echo), cardiology consultation, perioperative beta-blockade.
-
-**Pulmonary Risk** (ARISCAT score):
-- Age, SpO2, respiratory infection recent, preop anemia, surgical incision, duration, emergency
-- Higher risk: Smoking cessation, incentive spirometry, early mobilization
-
-**VTE Risk** (Caprini Score):
-- Age, surgery type, mobility, prior VTE, obesity, cancer
-- Stratify to guide prophylaxis (none, mechanical, pharmacologic, or both)
-
-### Preoperative Optimization
-
-**Diabetes**:
-- Target HbA1c <8% for elective surgery (delay if >9%)
-- Hold metformin 24-48 hours before (risk of lactic acidosis)
-- Hold SGLT2i 3-4 days before (DKA risk)
-- Insulin: Reduce long-acting by 20-25% day of surgery, hold short-acting
-
-**Hypertension**:
-- Continue most medications through surgery
-- Hold ACE/ARB morning of surgery (avoid intraop hypotension)
-- Continue beta-blocker (avoid withdrawal)
-
-**Anticoagulation**:
-- Warfarin: Hold 5 days before, bridge with LMWH if high VTE risk
-- DOACs: Hold 24-48 hours (based on renal function and bleeding risk)
-- Antiplatelet: Continue aspirin for most surgeries, hold P2Y12 inhibitors (clopidogrel) 5-7 days if high bleeding risk
-
-**Anemia**:
-- Optimize iron stores preop (IV iron if time limited)
-- Avoid transfusion triggers if possible (restrictive strategy)
-
-### Enhanced Recovery After Surgery (ERAS)
-
-**Preoperative**:
-- Patient education, expectation setting
-- No prolonged fasting (clear liquids 2 hours before)
-- Carbohydrate loading (reduces insulin resistance)
-- No routine premedication
-
-**Intraoperative**:
-- Multimodal analgesia (minimize opioids)
-- Goal-directed fluid therapy (avoid overhydration)
-- Normothermia (prevent hypothermia)
-- Antiemetic prophylaxis
-
-**Postoperative**:
-- Early mobilization (out of bed day of surgery)
-- Early oral nutrition (resume diet POD 0-1)
-- Multimodal analgesia (acetaminophen, NSAIDs, regional blocks)
-- Remove tubes/drains early (Foley, NG tube, surgical drains)
-- DVT prophylaxis
-
-### Postoperative Milestones
-
-**Day of Surgery (POD 0)**:
-- Out of bed to chair 4-6 hours post-op
-- Sips of clear liquids if appropriate
-- Pain controlled on multimodal regimen
-
-**POD 1**:
-- Ambulate in hallway
-- Regular diet
-- Foley catheter removed
-- Transition to oral pain medications
-
-**POD 2-3** (typical discharge for many surgeries):
-- Ambulate 150+ feet
-- Adequate oral intake
-- Pain controlled on oral meds
-- No complications requiring hospitalization
-
-### Discharge Readiness
-
-**Criteria**:
-- Adequate pain control on oral medications
-- Tolerating regular diet
-- Mobile (ambulate, transfers)
-- Voiding spontaneously
-- Stable vital signs
-- No active complications
-- Safe discharge plan (home support, DME arranged)
+- Start from the patient's participation goal. Measure with a tool that suits the condition: Barthel Index, 6-minute walk, Timed Up and Go, Berg Balance Scale, 9-Hole Peg Test. **One cut-off does not predict falls**; combine it with fall history, medicines, vision, orthostatic BP and the home.
+- Dose the therapy: task, sets or minutes, intensity, sessions per week, progression rule, and stop rule.
+- Active, task-specific practice is the core. Heat, ultrasound and TENS are at most add-ons and should not displace it.
+- **After stroke** †: early but not very early high-dose mobilization in the first 24 hours; swallow screen before oral intake; screen for mood, cognition, shoulder pain and spasticity; support the caregiver.
+- **Cardiac and pulmonary rehabilitation**: refer eligible patients, and offer home or remote programmes if access is the barrier.
+- Plan equipment, home changes, driving, work, home exercise with teach-back, discharge criteria, and what to do at a plateau.
 
 ---
 
-## 6. Pain Management Plans
+## 5. Multimorbidity
 
-### Pain Assessment
+Single-disease guidelines rarely test their advice in people like this patient. Adding them up creates harm.
 
-**Comprehensive Pain Evaluation**:
-- Location, radiation
-- Quality (sharp, dull, burning, aching, shooting)
-- Intensity (0-10 NRS)
-- Temporal pattern (constant, intermittent, episodic)
-- Aggravating/alleviating factors
-- Functional impact (Brief Pain Inventory - BPI interference items)
-- Prior treatments and responses
-
-**Pain Classification**:
-- **Nociceptive**: Somatic (MSK) or visceral (organ)
-- **Neuropathic**: Nerve injury/dysfunction (burning, shooting, electric, numbness/tingling)
-- **Nociplastic**: Central sensitization, fibromyalgia
-- **Mixed**: Combination
-
-### Multimodal Analgesia Principles
-
-**Goal**: Additive/synergistic pain relief from multiple mechanisms, opioid-sparing.
-
-**Components**:
-1. Non-opioid analgesics (acetaminophen, NSAIDs)
-2. Adjuvant analgesics (gabapentinoids, SNRIs, TCAs for neuropathic)
-3. Topical agents (lidocaine patches, diclofenac gel, capsaicin)
-4. Interventional procedures (injections, nerve blocks, RFA, SCS)
-5. Physical therapies (PT, exercise, TENS)
-6. Psychological therapies (CBT-CP, mindfulness, biofeedback)
-7. Complementary therapies (acupuncture, massage, yoga)
-8. Opioids (if other modalities insufficient) - lowest dose, reassess frequently
-
-### Neuropathic Pain Specific Treatments
-
-**First-Line**:
-- Gabapentin 300mg titrate to 1800-3600mg/day divided TID
-- Pregabalin 75mg BID titrate to 150-300mg BID
-- Duloxetine 60mg daily (also for fibromyalgia, chronic MSK pain)
-- TCAs (amitriptyline, nortriptyline) 10-75mg QHS - second-line due to side effects
-
-**Topical**:
-- Lidocaine patches 5% (localized neuropathic pain)
-- Capsaicin 8% patch (high-concentration, applied by provider)
-
-**Refractory**:
-- Tramadol (dual mechanism - opioid + SNRI)
-- Opioids (if severe and function-limiting despite above)
-
-### Opioid Prescribing (CDC Guidelines)
-
-**Before Initiating**:
-- Non-opioid multimodal therapies tried and inadequate
-- Functional goals established (not just pain scores)
-- Risks vs. benefits discussed and documented
-- Opioid risk assessment (ORT, SOAPP)
-- Informed consent discussion
-- Treatment agreement signed
-- PDMP checked
-- Baseline UDS
-
-**During Opioid Therapy**:
-- Start low dose (<50 MME/day), short-acting
-- Reassess frequently (every 1-3 months)
-- Functional improvement expected (not just pain scores)
-- UDS every 3-6 months (check for adherence and illicit substances)
-- PDMP check each prescription or at least every 3 months
-- Naloxone co-prescribed
-- Avoid concurrent benzodiazepines
-- If dose approaching 50 MME, reassess; avoid >90 MME if possible
-
-**Tapering**:
-- If not meeting functional goals
-- Serious adverse effects
-- Aberrant behaviors
-- Patient request
-- Slow taper: 10-25% dose reduction per week to month (faster if safety concern)
-
-### Interventional Pain Procedures
-
-**Indications and Evidence**:
-- **Epidural Steroid Injection**: Radicular pain from disc herniation/stenosis - short-term benefit
-- **Facet Joint Injections**: Diagnostic (if >50% relief, proceed to RFA)
-- **Radiofrequency Ablation**: 6-12 months relief for facet-mediated pain
-- **Spinal Cord Stimulation**: Refractory neuropathic pain (FBSS, CRPS) - 50-60% success
-- **Intrathecal Pump**: Severe refractory pain, cancer pain - delivers medication to CSF
-
-**Documentation for Procedures**:
-- Indication, prior conservative treatments tried
-- Expected benefit and duration
-- Risks discussed
-- Number of injections/procedures allowed per year
-
-### Functional Goals Emphasis
-
-**Shift from Pain Scores to Function**:
-- "Reduce pain to 3/10" is less meaningful than "Walk 1 mile, return to work, play with grandchildren"
-- BPI interference scores track functional impact
-- SMART functional goals (see Goal Setting reference)
-
-### Psychological Integration
-
-**CBT for Chronic Pain (CBT-CP)**:
-- Pain education and reconceptualization (pain ≠ harm)
-- Cognitive restructuring (challenge catastrophizing, all-or-nothing thinking)
-- Activity pacing and graded exposure (increase activity without flares)
-- Relaxation techniques
-- Acceptance and mindfulness
-
-**Essential for Chronic Pain**: Psychological factors (depression, anxiety, catastrophizing) perpetuate pain; must be addressed.
-
----
-
-## Cross-Cutting Considerations for All Treatment Plans
-
-### Cultural Competence
-- Ask about cultural health beliefs, practices
-- Use interpreter services when language barriers exist
-- Respect religious/spiritual practices in treatment
-- Adapt interventions to cultural context when possible
-
-### Health Literacy
-- Assess understanding (teach-back method)
-- Use plain language, avoid jargon
-- Visual aids, written materials at 5th-6th grade reading level
-- Confirm patient can execute plan (demonstrate inhaler use, insulin injection, etc.)
-
-### Social Determinants of Health (SDOH)
-- Screen for food insecurity, housing instability, transportation barriers
-- Connect to community resources (SNAP, Medicaid, patient assistance programs)
-- Address barriers in treatment plan (e.g., medication cost → generic alternatives, patient assistance)
-
-### Advance Care Planning
-- Appropriate for serious illness, elderly, declining function
-- Goals of care discussion
-- Healthcare proxy designation
-- Advance directive completion
-- Preferences for resuscitation, intubation, dialysis, etc.
-
----
-
-**Document Version**: 1.1  
-**Last Updated**: April 2026  
-**Next Review**: October 2026
-
+1. List problems by **what bothers the patient** and **what threatens function or life soonest**.
+2. Mark conflicts, for example NSAID for osteoarthritis vs CKD or heart failure; corticosteroid for COPD vs diabetes; strict BP or glucose targets vs falls; anticoagulant plus antiplatelet.
+3. Choose treatments that serve more than one problem, such as an SGLT2 inhibitor for heart failure with CKD.
+4. Stop or simplify before adding.
+5. Name **one coordinating clinician**, one medicine list and one review date. Combine visits and tests.
+6. Agree on what would change the plan: hospital admission, a fall, weight loss, new cognitive change, or new priorities.
+7. Offer advance care planning when function is declining or the patient wants it.

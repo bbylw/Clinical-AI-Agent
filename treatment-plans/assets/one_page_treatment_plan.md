@@ -1,139 +1,50 @@
-# 单页治疗计划模板
-# 精准医学 / 临床推荐卡片
+# Treatment Plan / 治疗方案（单页）
 
-## 治疗类型
-[填写治疗类型，如：糖尿病管理、高血压控制等]
+*(Write in the user's language. Replace every bracket, delete rows that do not apply, and delete this line. For a shared/de-identified copy, keep only the year—do not tie `Guidelines checked` to a visit date—and write `90 or older` for age >89.)*
 
-## 疾病/病症名称
-[填写具体疾病名称]
+> `[Emergency action first, if Step 1 found one. Otherwise delete.]`
 
----
+**Status**: AI-assisted draft for review by a licensed clinician. **Guidelines checked**: `[YYYY-MM-DD]` or `[not verified live: reason]`
 
-## 患者信息
+| | |
+|---|---|
+| **Patient** | `[ID or PT-001 · age · sex · pregnancy/lactation if relevant]` |
+| **Problem(s)** | `[Main diagnosis, severity/stage · comorbidities; ICD-10 code if requested]` |
+| **Key findings** | `[BP, BMI, eGFR, UACR, labs with units · allergies and reaction · frailty]` |
+| **Risk** | `[Tool, result, timeframe]` or `[not calculated: missing …]` |
+| **Missing inputs** | `[Item → which decision it changes]` |
+| **What matters to the patient** | `[In their words, or "to ask"]` |
 
-| 项目 | 信息 |
-|------|------|
-| **患者 ID** | [去标识化 ID，如 PT-001] |
-| **诊断** | [主要诊断 + ICD-10 代码] |
-| **分期/分级** | [如适用] |
-| **年龄/性别** | [年龄段，性别] |
-| **分子特征** | [关键生物标志物或聚类，如适用] |
-| **日期** | [年/月] |
+## 1. Goals
+1. `[Patient-stated goal: baseline → target by when]`
+2. `[Clinical goal: baseline → target by when; if a surrogate, the outcome it stands for]`
+3. `[…]`
 
----
+## 2. Plan
 
-## 目标患者人群
+| Action | Details | Why for this patient | Source and its own rating |
+|---|---|---|---|
+| `[Start / Change / Continue / Stop]` `[treatment]` | `[Dose, route, frequency, titration, review or stop date; condition if an input is missing]` | `[Expected benefit in absolute terms, or "not quantified"]` | `[Org, year, link: Class/Level, grade or GRADE as published]` |
+| `[Non-drug treatment]` | `[Type, dose, frequency, who delivers it]` | `[…]` | `[…]` |
 
-- **患者数量**: [N（队列百分比）]
-- **关键特征**: [简要人口学或临床特征]
-- **纳入标准**: [1-2项关键标准]
+## 3. Choice to Discuss
+`[Option A vs option B vs no change: benefits and harms per 1,000 over X years, burden, cost → patient's preference or "to discuss"]`
 
----
+## 4. Medication Safety
+- **Whole-list review**: `[Interactions, duplications, kidney/liver/pregnancy adjustments, drugs to stop or taper with the schedule]`
+- **Sick days** *(if on an SGLT2 inhibitor, metformin, RAAS inhibitor, diuretic, NSAID, sulfonylurea or insulin)*: `[Named drugs to pause, those never to stop, when to call, when to restart]`
 
-## 主要治疗方案
+## 5. Monitoring
 
-1. **[干预措施 1]**: [具体详情]
-   - 剂量: [具体给药剂量]
-   - 频率: [给药计划]
-   - 持续时间: [时间范围]
+| Check | Now | Target | When | If out of range → action (who) |
+|---|---|---|---|---|
+| `[Benefit]` | `[…]` | `[…]` | `[…]` | `[…]` |
+| `[Harm]` | `[…]` | `[…]` | `[…]` | `[…]` |
 
-2. **[干预措施 2]**: [具体详情]
-   - [关键参数]
+**Next review**: `[Week/month]` · **If the goal is not met**: `[Next step]`
 
-3. **[干预措施 3]**: [如需要]
-   - [关键参数]
+## 6. When to Get Help
+- **Call `[当地急救电话，如 120 / 911 / 999]`**: `[Red flags specific to this patient]`
+- **Contact the clinic the same day**: `[Specific thresholds]` · `[Contact]`
 
----
-
-## 支持性护理
-
-- **[支持药物 1]**: [剂量/频率]
-- **[支持药物 2]**: [剂量/频率]
-- **[其他支持]**: [简要描述]
-
----
-
-## 治疗理由
-
-[1-3 句话解释为什么该方案适用于该患者。包括关键病理生理学、指南对齐或分子依据（如适用）。]
-
----
-
-## 分子靶点 / 风险因素
-
-- **[靶点/因素 1]**: [数值/状态]
-- **[靶点/因素 2]**: [数值/状态]
-- **[靶点/因素 3]**: [数值/状态]
-
----
-
-## 证据等级
-
-**[等级标识 - 如：1级，FDA批准]**
-
-**支持证据**: [指南名称/年份或关键试验]
-
-**参考文献**: [1-2项关键引用的缩写格式]
-
----
-
-## 监测要求
-
-| 参数 | 频率 |
-|------|------|
-| [实验室/生命体征 1] | [如：每周 × 4周] |
-| [实验室/生命体征 2] | [如：每月 × 3个月] |
-| [实验室/生命体征 3] | [如：每3个月] |
-| [评估工具] | [如：基线、3个月、6个月] |
-
----
-
-## 预期临床获益
-
-**主要结局**: [如：中位 OS 20.9个月]
-
-**时间线**: [如：12周时评估反应]
-
-**成功标准**: [目标达成的具体指标]
-
----
-
-## 关键决策点
-
-- **暂停治疗如果**: [具体标准]
-- **剂量调整针对**: [具体标准]
-- **停药如果**: [具体标准]
-
----
-
-## ⚠️ 紧急联系人 / 紧急关切
-
-**立即联系 [诊所/提供者]** 如果出现：[列出2-3个危险信号症状]
-
-**紧急情况**: 911 | **诊所**: [电话] | **非工作时间**: [电话] | **药房**: [电话]
-
----
-
-## 计划信息
-
-**制定者**: [提供者姓名，资质] | **计划创建日期**: [年/月] | **下次审查**: [日期]
-
-**HIPAA 须知**: 本文档包含根据 Safe Harbor 标准去标识化的患者信息。
-
----
-
-## ⚠️ 免责声明与人机协同约束
-
-**本文档由 AI 辅助生成并基于当前指南推荐。最终的临床决策、剂量调整和处方权必须由主治医师依据患者个体化情况（如肝肾功能实时指标）核准。**
-
-**AI 生成的治疗方案仅供参考，不替代医生的临床判断和决策。医师应结合患者的具体情况、实时实验室指标、药物相互作用、过敏史等因素进行最终决策。**
-
----
-
-## 使用说明
-
-1. 将所有括号占位符 [如本例] 替换为患者特定信息
-2. 根据临床状况适当删除或添加部分
-3. 确保所有 SMART 目标符合标准（具体、可衡量、可实现、相关、有时限）
-4. 包含基于当前临床指南的循证干预措施
-5. 共享前删除所有受保护的健康信息（去标识化）
+*The treating clinician confirms the diagnosis, labs, allergies and local drug labels, and makes the final prescribing decision.*
