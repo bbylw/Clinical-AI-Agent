@@ -10,10 +10,7 @@ interface AbsoluteEffectsToolProps {
 const PRESETS = [
   {
     id: 'synthetic-cv',
-    label: {
-      zh: '合成示例：中危预防（100/1000, RR 0.75）',
-      en: 'Synthetic: Mod. risk (100/1000, RR 0.75)',
-    },
+    label: { zh: '中危预防演示（100/1000, RR 0.75）', en: 'Mod. risk demo (100/1000, RR 0.75)' },
     years: 5,
     cer: 100,
     rr: 0.75,
@@ -22,56 +19,65 @@ const PRESETS = [
   },
   {
     id: 'synthetic-low',
-    label: {
-      zh: '合成示例：低危获益有限（20/1000, RR 0.80）',
-      en: 'Synthetic: Low risk (20/1000, RR 0.80)',
-    },
+    label: { zh: '低危有限获益（20/1000, RR 0.80）', en: 'Low risk demo (20/1000, RR 0.80)' },
     years: 5,
     cer: 20,
     rr: 0.8,
     harmCer: 15,
     harmRr: 1.4,
   },
+  {
+    id: 'synthetic-high',
+    label: { zh: '高危明显获益（240/1000, RR 0.70）', en: 'High risk demo (240/1000, RR 0.70)' },
+    years: 5,
+    cer: 240,
+    rr: 0.7,
+    harmCer: 18,
+    harmRr: 1.3,
+  },
 ];
 
-/**
- * Renders a 10x10 icon array where each square represents 10 people (100 x 10 = 1,000).
- */
-function IconArray({
+function DotMatrix({
   eventsPer1000,
   preventedPer1000 = 0,
+  addedHarmsPer1000 = 0,
   label,
 }: {
   eventsPer1000: number;
   preventedPer1000?: number;
+  addedHarmsPer1000?: number;
   label: string;
 }) {
-  const filledCount = Math.round(eventsPer1000 / 10);
-  const preventedCount = Math.round(Math.max(0, preventedPer1000) / 10);
+  const events = Math.round(eventsPer1000 / 10);
+  const prevented = Math.round(Math.max(0, preventedPer1000) / 10);
+  const harms = Math.round(Math.max(0, addedHarmsPer1000) / 10);
 
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
-      <div className="mb-3 flex items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-[var(--fg)]">{label}</span>
-        <span className="font-mono text-[var(--muted)] tabular-nums">1 ■ = 10 / 1,000</span>
+    <div className="rounded-2xl border border-[var(--rule)] bg-[var(--folio-tint)] p-4 sm:p-5">
+      <div className="mb-3 flex items-baseline justify-between gap-2">
+        <span className="font-display text-lg font-medium text-[var(--ink)]">{label}</span>
+        <span className="font-mono text-[10px] text-[var(--ink-muted)]">1 ● = 10 / 1,000</span>
       </div>
       <div
-        className="grid grid-cols-10 gap-1"
+        className="grid grid-cols-10 gap-1.5"
         role="img"
         aria-label={`${label}: ${eventsPer1000} events per 1,000`}
       >
         {Array.from({ length: 100 }, (_, i) => {
-          const isEvent = i < filledCount;
-          const isPrevented = !isEvent && i < filledCount + preventedCount;
+          const isEvent = i < events;
+          const isPrevented = !isEvent && i < events + prevented;
+          const isHarm = !isEvent && !isPrevented && i >= 100 - harms;
           return (
             <span
               key={i}
-              className={`aspect-square rounded-[3px] transition-colors ${
+              className={`aspect-square rounded-full transition-colors duration-200 ${
                 isEvent
-                  ? 'bg-[var(--danger)]'
+                  ? 'bg-[var(--vermilion)]'
                   : isPrevented
-                    ? 'bg-[var(--accent)]'
-                    : 'bg-[var(--border-strong)]/60'
+                    ? 'bg-[var(--viridian)]'
+                    : isHarm
+                      ? 'bg-[var(--ochre)]'
+                      : 'bg-[var(--rule-strong)]/60'
               }`}
             />
           );
@@ -118,7 +124,6 @@ export function AbsoluteEffectsTool({ lang }: AbsoluteEffectsToolProps) {
             `| Have the event | ${res.baselineEvents} | ${res.treatedEvents} (${res.arrPer1000 >= 0 ? `${res.arrPer1000} fewer` : `${Math.abs(res.arrPer1000)} more`}${res.nnt ? `, NNT ${res.nnt}` : ''}) |`,
             `| Have the main harm | ${res.baselineHarms} | ${res.treatedHarms} (${res.ariPer1000 >= 0 ? `${res.ariPer1000} more` : `${Math.abs(res.ariPer1000)} fewer`}${res.nnh ? `, NNH ${res.nnh}` : ''}) |`,
           ].join('\n');
-
     try {
       await navigator.clipboard.writeText(md);
       setCopied(true);
@@ -128,17 +133,17 @@ export function AbsoluteEffectsTool({ lang }: AbsoluteEffectsToolProps) {
     }
   };
 
+  const maxBalance = Math.max(10, Math.abs(res.arrPer1000), Math.abs(res.ariPer1000));
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-[var(--amber)]/35 bg-[var(--amber-soft)] px-4 py-3 text-xs leading-relaxed text-[var(--fg)]">
-        <div className="flex items-start gap-2">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]" />
-          <span>
-            {lang === 'zh'
-              ? '使用 ARR = CER × (1 − RR) 与 NNT = 1 / ARR。常见事件下切勿把 OR 或 HR 直接当作 RR 代入；下方默认数值仅为公式演示，非临床处方数据。'
-              : 'Uses ARR = CER × (1 − RR) and NNT = 1 / ARR. Do not plug odds ratios or hazard ratios in as RR when events are common. Default values are synthetic demonstrations only.'}
-          </span>
-        </div>
+      <div className="flex items-start gap-2.5 border-l-2 border-[var(--ochre)] bg-[var(--ochre-soft)] px-4 py-3 text-xs leading-relaxed text-[var(--ink)]">
+        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ochre)]" />
+        <span>
+          {lang === 'zh'
+            ? '公式：ARR = CER × (1 − RR)，NNT = 1 / ARR。常见事件下严禁把 OR 或 HR 直接当作 RR 代入；默认值为合成演示数据。'
+            : 'Uses ARR = CER × (1 − RR) and NNT = 1 / ARR. Never plug OR or HR in as RR when events are common. Default values are synthetic.'}
+        </span>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -153,19 +158,19 @@ export function AbsoluteEffectsTool({ lang }: AbsoluteEffectsToolProps) {
               setHarmCerPer1000(p.harmCer);
               setHarmRr(p.harmRr);
             }}
-            className="cursor-pointer rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[var(--fg-secondary)] hover:border-[var(--accent)] hover:text-[var(--fg)]"
+            className="cursor-pointer rounded-full border border-[var(--rule)] bg-[var(--folio-tint)] px-3.5 py-1 text-xs font-medium text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
           >
             {lang === 'zh' ? p.label.zh : p.label.en}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-xs font-medium text-[var(--muted)]">
-                {lang === 'zh' ? '时间窗（年）' : 'Timeframe (years)'}
+              <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
+                {lang === 'zh' ? '时间窗 (年)' : 'Timeframe (yr)'}
               </span>
               <input
                 type="number"
@@ -173,12 +178,12 @@ export function AbsoluteEffectsTool({ lang }: AbsoluteEffectsToolProps) {
                 max={30}
                 value={years}
                 onChange={(e) => setYears(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-sm text-[var(--fg)] tabular-nums"
+                className="mt-1 w-full rounded-xl border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 font-mono text-sm text-[var(--ink)] tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-xs font-medium text-[var(--muted)]">
-                {lang === 'zh' ? '基线事件（/1,000）' : 'Baseline events / 1,000'}
+              <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
+                {lang === 'zh' ? '基线事件 / 1k' : 'Baseline / 1k'}
               </span>
               <input
                 type="number"
@@ -186,12 +191,12 @@ export function AbsoluteEffectsTool({ lang }: AbsoluteEffectsToolProps) {
                 max={1000}
                 value={cerPer1000}
                 onChange={(e) => setCerPer1000(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-sm text-[var(--fg)] tabular-nums"
+                className="mt-1 w-full rounded-xl border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 font-mono text-sm text-[var(--ink)] tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-xs font-medium text-[var(--muted)]">
-                {lang === 'zh' ? '主要结局 RR' : 'Benefit RR'}
+              <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
+                {lang === 'zh' ? '获益 RR' : 'Benefit RR'}
               </span>
               <input
                 type="number"
@@ -200,12 +205,12 @@ export function AbsoluteEffectsTool({ lang }: AbsoluteEffectsToolProps) {
                 step={0.01}
                 value={benefitRr}
                 onChange={(e) => setBenefitRr(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-sm text-[var(--fg)] tabular-nums"
+                className="mt-1 w-full rounded-xl border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 font-mono text-sm text-[var(--ink)] tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-xs font-medium text-[var(--muted)]">
-                {lang === 'zh' ? '基线不良事件（/1,000）' : 'Baseline harm / 1,000'}
+              <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
+                {lang === 'zh' ? '基线危害 / 1k' : 'Baseline harm / 1k'}
               </span>
               <input
                 type="number"
@@ -213,13 +218,14 @@ export function AbsoluteEffectsTool({ lang }: AbsoluteEffectsToolProps) {
                 max={1000}
                 value={harmCerPer1000}
                 onChange={(e) => setHarmCerPer1000(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-sm text-[var(--fg)] tabular-nums"
+                className="mt-1 w-full rounded-xl border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 font-mono text-sm text-[var(--ink)] tabular-nums"
               />
             </label>
           </div>
+
           <label className="block">
-            <span className="text-xs font-medium text-[var(--muted)]">
-              {lang === 'zh' ? '不良事件 RR' : 'Harm RR'}
+            <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
+              {lang === 'zh' ? '危害 RR' : 'Harm RR'}
             </span>
             <input
               type="number"
@@ -228,83 +234,95 @@ export function AbsoluteEffectsTool({ lang }: AbsoluteEffectsToolProps) {
               step={0.05}
               value={harmRr}
               onChange={(e) => setHarmRr(Number(e.target.value))}
-              className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-sm text-[var(--fg)] tabular-nums"
+              className="mt-1 w-full rounded-xl border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 font-mono text-sm text-[var(--ink)] tabular-nums"
             />
           </label>
 
+          {/* Dual Balance Gauge */}
           {res.valid ? (
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
-                <div className="text-xs text-[var(--muted)]">
-                  {lang === 'zh' ? '减少事件 / 1,000' : 'Events prevented / 1k'}
-                </div>
-                <div className="mt-1 font-mono text-2xl font-bold text-[var(--accent)] tabular-nums">
-                  {res.arrPer1000 >= 0 ? res.arrPer1000 : `+${Math.abs(res.arrPer1000)}`}
-                </div>
-                <div className="mt-1 font-mono text-xs text-[var(--fg-secondary)]">
-                  NNT: {res.nnt ?? '—'}
-                </div>
+            <div className="space-y-3 rounded-2xl bg-[var(--folio-tint)] p-4">
+              <div className="flex justify-between font-mono text-[11px]">
+                <span className="text-[var(--viridian)]">
+                  {lang === 'zh' ? '预防事件' : 'Prevented'}:{' '}
+                  <strong>
+                    {res.arrPer1000 >= 0 ? res.arrPer1000 : `+${Math.abs(res.arrPer1000)}`}
+                  </strong>{' '}
+                  (NNT {res.nnt ?? '—'})
+                </span>
+                <span className="text-[var(--ochre)]">
+                  {lang === 'zh' ? '新增危害' : 'Added harm'}:{' '}
+                  <strong>{res.ariPer1000 >= 0 ? `+${res.ariPer1000}` : res.ariPer1000}</strong>{' '}
+                  (NNH {res.nnh ?? '—'})
+                </span>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
-                <div className="text-xs text-[var(--muted)]">
-                  {lang === 'zh' ? '新增不良 / 1,000' : 'Added harms / 1k'}
+              <div className="grid grid-cols-2 gap-1">
+                <div className="flex justify-end overflow-hidden rounded-l-full bg-[var(--rule)]">
+                  <div
+                    className="h-3 rounded-l-full bg-[var(--viridian)] transition-all duration-300"
+                    style={{
+                      width: `${Math.min(100, (Math.max(0, res.arrPer1000) / maxBalance) * 100)}%`,
+                    }}
+                  />
                 </div>
-                <div className="mt-1 font-mono text-2xl font-bold text-[var(--danger)] tabular-nums">
-                  {res.ariPer1000 >= 0 ? `+${res.ariPer1000}` : res.ariPer1000}
-                </div>
-                <div className="mt-1 font-mono text-xs text-[var(--fg-secondary)]">
-                  NNH: {res.nnh ?? '—'}
+                <div className="overflow-hidden rounded-r-full bg-[var(--rule)]">
+                  <div
+                    className="h-3 rounded-r-full bg-[var(--ochre)] transition-all duration-300"
+                    style={{
+                      width: `${Math.min(100, (Math.max(0, res.ariPer1000) / maxBalance) * 100)}%`,
+                    }}
+                  />
                 </div>
               </div>
             </div>
           ) : (
-            <p className="text-xs text-[var(--danger)]">{res.error}</p>
+            <p className="text-xs text-[var(--vermilion)]">{res.error}</p>
           )}
 
-          <button type="button" onClick={copyTable} className="btn-primary w-full text-xs">
+          <button type="button" onClick={copyTable} className="btn-ink w-full text-xs">
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             {copied
               ? lang === 'zh'
                 ? '已复制共同决策 Markdown 表'
-                : 'Copied shared-decision table'
+                : 'Copied Markdown table'
               : lang === 'zh'
-                ? '复制共同决策对照表（Markdown）'
+                ? '复制共同决策对照表'
                 : 'Copy shared-decision table'}
           </button>
         </div>
 
         <div className="space-y-4 lg:col-span-7">
           <div className="grid gap-4 sm:grid-cols-2">
-            <IconArray
+            <DotMatrix
               eventsPer1000={res.baselineEvents}
               label={
                 lang === 'zh'
-                  ? `不改变方案（${res.baselineEvents}/1,000）`
-                  : `No change (${res.baselineEvents}/1,000)`
+                  ? `不改变方案 (${res.baselineEvents}/1k)`
+                  : `No change (${res.baselineEvents}/1k)`
               }
             />
-            <IconArray
+            <DotMatrix
               eventsPer1000={res.treatedEvents}
               preventedPer1000={res.arrPer1000}
+              addedHarmsPer1000={res.ariPer1000}
               label={
                 lang === 'zh'
-                  ? `选项 A（${res.treatedEvents}/1,000）`
-                  : `Option A (${res.treatedEvents}/1,000)`
+                  ? `选项 A (${res.treatedEvents}/1k)`
+                  : `Option A (${res.treatedEvents}/1k)`
               }
             />
           </div>
-          <div className="flex flex-wrap gap-4 text-xs text-[var(--muted)]">
+          <div className="flex flex-wrap gap-4 font-mono text-[11px] text-[var(--ink-muted)]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-[var(--danger)]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--vermilion)]" />
               {lang === 'zh' ? '仍发生结局事件' : 'Event occurs'}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-[var(--accent)]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--viridian)]" />
               {lang === 'zh' ? '被预防的事件' : 'Event prevented'}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-[var(--border-strong)]/70" />
-              {lang === 'zh' ? '未发生事件' : 'No event'}
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--ochre)]" />
+              {lang === 'zh' ? '新增不良事件' : 'Added harm'}
             </span>
           </div>
         </div>

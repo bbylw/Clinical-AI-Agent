@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { PERIOP_TIMELINE_TRACKS } from '../../data/editorialData';
 import {
   NEUROPATHIC_PAIN_DRUGS,
   PERIOPERATIVE_MEDS,
   TIME_TO_BENEFIT,
-  type PerioperativeRow,
 } from '../../data/workflowData';
+import { classifyTimeToBenefit } from '../../lib/clinicalCalc';
 import type { Lang } from '../../types/i18n';
 import { t } from '../../types/i18n';
 
@@ -13,40 +14,40 @@ interface SpecialtyReferenceToolProps {
   lang: Lang;
 }
 
-type PeriopFilter = 'all' | PerioperativeRow['status'];
-
-const STATUS_BADGE: Record<PerioperativeRow['status'], { cls: string; zh: string; en: string }> = {
-  continue: { cls: 'badge-accent', zh: '继续', en: 'Continue' },
-  hold: { cls: 'badge-amber', zh: '暂停', en: 'Hold' },
-  individualize: { cls: 'badge-info', zh: '个体化', en: 'Individualize' },
-  never: { cls: 'badge-danger', zh: '严禁当日新启', en: 'Never day-of' },
+const SEGMENT_COLOR = {
+  continue: 'bg-[var(--viridian)]',
+  hold: 'bg-[var(--ochre)]',
+  caution: 'bg-[var(--slate)]',
+  never: 'bg-[var(--vermilion)]',
 };
+
+const DAYS = ['-5d', '-4d', '-3d', '-2d', '-1d', 'Day 0', 'Post'];
 
 export function SpecialtyReferenceTool({ lang }: SpecialtyReferenceToolProps) {
   const [subTab, setSubTab] = useState<'periop' | 'pain' | 'ttb'>('periop');
-  const [periopFilter, setPeriopFilter] = useState<PeriopFilter>('all');
-
-  const rows =
-    periopFilter === 'all'
-      ? PERIOPERATIVE_MEDS
-      : PERIOPERATIVE_MEDS.filter((r) => r.status === periopFilter);
+  const [showFullTable, setShowFullTable] = useState(false);
+  const [lifeExp, setLifeExp] = useState(5);
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-2">
         {[
-          { key: 'periop' as const, zh: '围手术期用药表 (14)', en: 'Perioperative Meds (14)' },
-          { key: 'pain' as const, zh: 'NeuPSIG 2025 神经病理痛 NNT', en: 'NeuPSIG 2025 Pain NNT' },
-          { key: 'ttb' as const, zh: '获益时间 Time-to-Benefit', en: 'Time-to-Benefit Chart' },
+          {
+            key: 'periop' as const,
+            zh: '围术期时间轴 (AHA/ACC 2024)',
+            en: 'Perioperative Timeline',
+          },
+          { key: 'pain' as const, zh: 'NeuPSIG 2025 森林图', en: 'NeuPSIG 2025 Forest Plot' },
+          { key: 'ttb' as const, zh: '获益时间 × 预期寿命滑块', en: 'Time-to-Benefit Horizon' },
         ].map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => setSubTab(item.key)}
-            className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+            className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
               subTab === item.key
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-secondary)] hover:text-[var(--fg)]'
+                ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--folio)]'
+                : 'border-[var(--rule)] bg-[var(--folio-tint)] text-[var(--ink-2)] hover:border-[var(--ink)]'
             }`}
           >
             {lang === 'zh' ? item.zh : item.en}
@@ -54,190 +55,368 @@ export function SpecialtyReferenceTool({ lang }: SpecialtyReferenceToolProps) {
         ))}
       </div>
 
+      {/* 1. VISUAL SURGICAL TIMELINE */}
       {subTab === 'periop' && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                { key: 'all', zh: '全部', en: 'All' },
-                { key: 'continue', zh: '继续', en: 'Continue' },
-                { key: 'hold', zh: '暂停', en: 'Hold' },
-                { key: 'individualize', zh: '个体化', en: 'Individualize' },
-                { key: 'never', zh: '禁当日新启', en: 'Never' },
-              ] as const
-            ).map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                onClick={() => setPeriopFilter(f.key)}
-                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium ${
-                  periopFilter === f.key
-                    ? 'bg-[var(--fg)] text-[var(--bg)]'
-                    : 'border border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)]'
-                }`}
-              >
-                {lang === 'zh' ? f.zh : f.en}
-              </button>
-            ))}
+        <div className="space-y-5">
+          <div className="overflow-x-auto rounded-2xl border border-[var(--rule)] bg-[var(--folio-tint)] p-5">
+            <div className="min-w-[640px]">
+              <div className="mb-3 grid grid-cols-[12rem_1fr_14rem] items-end gap-4 border-b border-[var(--rule-strong)] pb-2">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                  {lang === 'zh' ? '药物类别' : 'Medication'}
+                </span>
+                <div className="grid grid-cols-7 text-center font-mono text-[10px] font-semibold text-[var(--ink-muted)]">
+                  {DAYS.map((d) => (
+                    <span
+                      key={d}
+                      className={
+                        d === 'Day 0' ? 'rounded bg-[var(--ink)] px-1 text-[var(--folio)]' : ''
+                      }
+                    >
+                      {d}
+                    </span>
+                  ))}
+                </div>
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                  {lang === 'zh' ? '要点提示' : 'Guidance'}
+                </span>
+              </div>
+
+              <div className="space-y-2.5">
+                {PERIOP_TIMELINE_TRACKS.map((track) => (
+                  <div
+                    key={track.label.en}
+                    className="grid grid-cols-[12rem_1fr_14rem] items-center gap-4 text-xs"
+                  >
+                    <span className="font-semibold text-[var(--ink)]">{t(track.label, lang)}</span>
+                    <div className="relative h-5 rounded bg-[var(--rule)]/45">
+                      {/* Day 0 vertical reference line */}
+                      <div
+                        className="absolute top-0 bottom-0 w-px bg-[var(--ink)]/35"
+                        style={{ left: `${(5.5 / 7) * 100}%` }}
+                      />
+                      {track.segments.map((seg, i) => {
+                        const leftPct = ((seg.from + 5) / 7) * 100;
+                        const widthPct = ((seg.to - seg.from) / 7) * 100;
+                        return (
+                          <span
+                            key={i}
+                            className={`absolute top-1 h-3 rounded-full ${SEGMENT_COLOR[seg.state]}`}
+                            style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <span className="text-[11px] text-[var(--ink-2)]">{t(track.note, lang)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-4 border-t border-[var(--rule)] pt-3 font-mono text-[10px] text-[var(--ink-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--viridian)]" />
+                {lang === 'zh' ? '继续' : 'Continue'}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--ochre)]" />
+                {lang === 'zh' ? '暂停' : 'Hold'}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--slate)]" />
+                {lang === 'zh' ? '个体化/评估重启' : 'Individualize / restart'}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--vermilion)]" />
+                {lang === 'zh' ? '严禁当日新启' : 'Never start Day 0'}
+              </span>
+            </div>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-            <table className="clinical-table">
-              <thead>
-                <tr>
-                  <th className="min-w-44">{lang === 'zh' ? '药物类别' : 'Medicine'}</th>
-                  <th className="w-28">{lang === 'zh' ? '处置' : 'Action'}</th>
-                  <th>
-                    {lang === 'zh' ? 'AHA/ACC 2024 及跨指南要点' : 'Guidance & Consensus Notes'}
-                  </th>
-                  <th className="w-28">{lang === 'zh' ? '原标注' : 'Evidence'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => {
-                  const badge = STATUS_BADGE[row.status];
-                  return (
-                    <tr key={row.drug.en}>
-                      <td className="font-semibold text-[var(--fg)]">{t(row.drug, lang)}</td>
-                      <td>
-                        <span className={badge.cls}>{lang === 'zh' ? badge.zh : badge.en}</span>
+          <button
+            type="button"
+            onClick={() => setShowFullTable((v) => !v)}
+            className="btn-outline text-xs"
+          >
+            {showFullTable
+              ? lang === 'zh'
+                ? '收起完整 14 类药物对照表'
+                : 'Hide full 14-class table'
+              : lang === 'zh'
+                ? '展开完整 14 类药物对照表（含 GLP-1 RA 各国共识）'
+                : 'Show full 14-class table (incl. GLP-1 RA consensus)'}
+          </button>
+
+          {showFullTable && (
+            <div className="overflow-x-auto rounded-xl border border-[var(--rule)] bg-[var(--folio)]">
+              <table className="monograph-table text-xs">
+                <thead>
+                  <tr>
+                    <th>{lang === 'zh' ? '药物' : 'Medicine'}</th>
+                    <th>{lang === 'zh' ? '详细说明' : 'Plan'}</th>
+                    <th>{lang === 'zh' ? '来源' : 'Ref'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PERIOPERATIVE_MEDS.map((r) => (
+                    <tr key={r.drug.en}>
+                      <td className="font-semibold whitespace-nowrap text-[var(--ink)]">
+                        {t(r.drug, lang)}
                       </td>
-                      <td className="leading-relaxed">{t(row.plan, lang)}</td>
-                      <td className="font-mono text-xs whitespace-nowrap text-[var(--muted)]">
-                        {row.evidence ?? '—'}
+                      <td>{t(r.plan, lang)}</td>
+                      <td className="font-mono whitespace-nowrap text-[var(--ink-muted)]">
+                        {r.evidence ?? '—'}
                       </td>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-[var(--muted)]">
-            {lang === 'zh'
-              ? '注：择期 A1C 目标 <8%（ADA 2027, C），但切勿仅凭 A1C 推迟手术；术期血糖维持 100–180 mg/dL（E）。'
-              : 'Elective A1C goal <8% within 3 months (ADA 2027, C), but do not postpone surgery on A1C alone. Keep glucose 100–180 mg/dL (E).'}
-          </p>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       )}
 
+      {/* 2. NEUPSIG 2025 REAL SVG FOREST PLOT */}
       {subTab === 'pain' && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4 text-xs leading-relaxed text-[var(--fg-secondary)]">
-            <strong className="text-[var(--fg)]">NeuPSIG 2025 (Lancet Neurology): </strong>
+          <p className="text-xs leading-relaxed text-[var(--ink-2)]">
+            <strong className="text-[var(--ink)]">NeuPSIG 2025 (Lancet Neurology): </strong>
             {lang === 'zh'
-              ? '所有一线药物之间尚无确证头对头优劣，应按合并症选药。老年人与心脏传导疾病避免三环类；加巴喷丁类联用阿片类升高药物相关死亡风险。'
-              : 'No first-line class is proven superior head-to-head; choose by comorbidity. Avoid TCAs in older adults and conduction disease. Gabapentinoid + opioid raises drug-related death risk.'}
-          </div>
+              ? '点代表 NNT，横线为 95% CI（横轴采用 0–30 截断可视化，大于 30 者右侧标箭头注明真实上限）。数值越靠左代表所需治疗人数越少。'
+              : 'Dots = NNT; whiskers = 95% CI (x-axis clamped to 0–30 for legibility; arrows mark upper CI >30). Left = fewer patients needed to treat.'}
+          </p>
 
-          <div className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-            {NEUROPATHIC_PAIN_DRUGS.map((item) => {
-              const barPct = Math.min(100, (item.nnt / 16) * 100);
-              return (
-                <div key={item.drug.en} className="grid gap-3 p-4 sm:grid-cols-12 sm:items-center">
-                  <div className="sm:col-span-4">
-                    <div className="flex items-center gap-2">
+          <div className="overflow-x-auto rounded-2xl border border-[var(--rule)] bg-[var(--folio-tint)] p-5">
+            <div className="min-w-[600px] space-y-3">
+              <div className="grid grid-cols-[12rem_1fr_9rem] gap-4 border-b border-[var(--rule-strong)] pb-2 font-mono text-[10px] text-[var(--ink-muted)]">
+                <span>{lang === 'zh' ? '干预 / 推荐线' : 'Drug / Line'}</span>
+                <div className="flex justify-between">
+                  <span>0</span>
+                  <span>5</span>
+                  <span>10</span>
+                  <span>15</span>
+                  <span>20</span>
+                  <span>25</span>
+                  <span>30+</span>
+                </div>
+                <span className="text-right">NNH · {lang === 'zh' ? '确定性' : 'Certainty'}</span>
+              </div>
+
+              {NEUROPATHIC_PAIN_DRUGS.map((item) => {
+                const maxAxis = 30;
+                const pt = (item.nnt / maxAxis) * 100;
+                const lo = (item.ciLow / maxAxis) * 100;
+                const hi = (Math.min(maxAxis, item.ciHigh) / maxAxis) * 100;
+                const clamped = item.ciHigh > maxAxis;
+                return (
+                  <div
+                    key={item.drug.en}
+                    className="grid grid-cols-[12rem_1fr_9rem] items-center gap-4 border-b border-[var(--rule)]/70 pb-3 last:border-b-0 last:pb-0"
+                  >
+                    <div>
+                      <div className="text-sm font-semibold text-[var(--ink)]">
+                        {t(item.drug, lang)}
+                      </div>
                       <span
-                        className={item.strength === 'strong' ? 'badge-accent' : 'badge-neutral'}
+                        className={
+                          item.strength === 'strong' ? 'stamp-viridian mt-1' : 'stamp-neutral mt-1'
+                        }
                       >
                         {t(item.line, lang)} · {item.strength}
                       </span>
                     </div>
-                    <div className="mt-1.5 text-sm font-semibold text-[var(--fg)]">
-                      {t(item.drug, lang)}
-                    </div>
-                  </div>
-                  <div className="sm:col-span-5">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[var(--muted)]">
-                      <span>
-                        NNT {item.nnt} ({item.ciLow}–{item.ciHigh})
-                      </span>
-                      <span>{lang === 'zh' ? '越小越强' : 'lower = stronger'}</span>
-                    </div>
-                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+
+                    <div className="relative h-7">
+                      <div className="absolute top-3.5 right-0 left-0 h-px bg-[var(--rule)]" />
                       <div
-                        className="h-full rounded-full bg-[var(--accent)]"
-                        style={{ width: `${barPct}%` }}
+                        className="absolute top-3 h-1 rounded-full bg-[var(--viridian)]/45"
+                        style={{ left: `${lo}%`, width: `${Math.max(1.5, hi - lo)}%` }}
                       />
+                      {clamped && (
+                        <span className="absolute top-1.5 right-0 font-mono text-[10px] text-[var(--ink-muted)]">
+                          → {item.ciHigh}
+                        </span>
+                      )}
+                      <div
+                        className="absolute top-2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[var(--folio)] bg-[var(--viridian)]"
+                        style={{ left: `${pt}%` }}
+                        title={`NNT ${item.nnt} (${item.ciLow}–${item.ciHigh})`}
+                      />
+                      <span
+                        className="absolute -top-0.5 -translate-x-1/2 font-mono text-[10px] font-semibold text-[var(--ink)]"
+                        style={{ left: `${Math.min(88, Math.max(8, pt))}%` }}
+                      >
+                        {item.nnt}
+                      </span>
+                    </div>
+
+                    <div className="text-right font-mono text-xs">
+                      <div className="font-semibold text-[var(--ink)]">NNH {item.nnh}</div>
+                      <div className="text-[11px] text-[var(--ink-muted)]">
+                        {t(item.certainty, lang)}
+                      </div>
                     </div>
                   </div>
-                  <div className="flex justify-between gap-4 font-mono text-xs sm:col-span-3 sm:flex-col sm:items-end sm:gap-1">
-                    <span className="text-[var(--fg)]">NNH: {item.nnh}</span>
-                    <span className="text-[var(--muted)]">
-                      {lang === 'zh' ? '确定性' : 'Certainty'}: {t(item.certainty, lang)}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
 
+      {/* 3. INTERACTIVE TIME-TO-BENEFIT × LIFE EXPECTANCY SLIDER */}
       {subTab === 'ttb' && (
-        <div className="space-y-4">
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4 text-xs leading-relaxed text-[var(--fg-secondary)]">
-            {lang === 'zh'
-              ? '使用经验证的预后指数（如 ePrognosis）估算预期寿命并与下表对比，切勿仅凭年龄判断。若预期寿命明显短于获益时间，通常不应启动并讨论停药（缓解症状类药物不适用此表）。'
-              : 'Compare with life expectancy estimated via a validated index (e.g., ePrognosis), not age alone. If life expectancy is clearly shorter than time-to-benefit, usually do not start and discuss stopping.'}
+        <div className="space-y-5">
+          <div className="rounded-2xl border border-[var(--rule-strong)] bg-[var(--folio-tint)] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                  {lang === 'zh'
+                    ? '拖动模拟预期寿命（仅供概念演示，须用 ePrognosis 等工具评估）'
+                    : 'Drag estimated life expectancy (conceptual—use ePrognosis clinically)'}
+                </div>
+                <div className="font-display mt-1 text-2xl font-medium text-[var(--ink)] tabular-nums">
+                  {lifeExp} {lang === 'zh' ? '年预期寿命' : 'years life expectancy'}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 font-mono text-[10px]">
+                <span className="stamp-viridian">
+                  {lang === 'zh' ? '适合启动/继续' : 'Fits horizon'}
+                </span>
+                <span className="stamp-ochre">
+                  {lang === 'zh' ? '边界/偏好决定' : 'Borderline'}
+                </span>
+                <span className="stamp-neutral">
+                  {lang === 'zh' ? '难以获益/考虑停用' : 'Unlikely in time'}
+                </span>
+              </div>
+            </div>
+            <input
+              id="life-expectancy-slider"
+              type="range"
+              min={1}
+              max={20}
+              step={0.5}
+              value={lifeExp}
+              onChange={(e) => setLifeExp(Number(e.target.value))}
+              aria-label={lang === 'zh' ? '预期寿命（年）' : 'Estimated life expectancy (years)'}
+              className="horizon-slider mt-4 w-full"
+            />
           </div>
 
-          <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-            <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-[var(--muted)]">
+          <div className="relative rounded-2xl border border-[var(--rule)] bg-[var(--folio)] p-5 sm:p-6">
+            <div className="mb-3 flex justify-between font-mono text-[10px] text-[var(--ink-muted)]">
               <span>0 yr</span>
               <span>5 yr</span>
               <span>10 yr</span>
               <span>15 yr</span>
               <span>22 yr</span>
             </div>
-            {TIME_TO_BENEFIT.map((row) => {
-              const maxYr = 22;
-              const pointPct = (row.pointYears / maxYr) * 100;
-              const lowPct = row.ciLowYears !== undefined ? (row.ciLowYears / maxYr) * 100 : null;
-              const highPct =
-                row.ciHighYears !== undefined ? (row.ciHighYears / maxYr) * 100 : null;
-              return (
-                <div
-                  key={row.treatment.en}
-                  className="space-y-1.5 border-t border-[var(--border)] pt-3 first:border-t-0 first:pt-0"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-                    <span className="font-semibold text-[var(--fg)]">{t(row.treatment, lang)}</span>
-                    <span className="font-mono text-xs text-[var(--accent)]">
-                      {t(row.displayLabel, lang)}
-                    </span>
-                  </div>
-                  <div className="relative h-4 w-full rounded bg-[var(--bg-subtle)]">
-                    {lowPct !== null && highPct !== null && (
+
+            <div className="relative space-y-4">
+              {/* Vertical life expectancy horizon marker */}
+              <div
+                className="pointer-events-none absolute top-0 bottom-0 z-10 w-[2px] bg-[var(--ink)] transition-all duration-150"
+                style={{ left: `${(lifeExp / 22) * 100}%` }}
+              >
+                <span className="absolute -top-6 -translate-x-1/2 rounded bg-[var(--ink)] px-1.5 py-0.5 font-mono text-[9px] whitespace-nowrap text-[var(--folio)]">
+                  {lifeExp} yr
+                </span>
+              </div>
+
+              {TIME_TO_BENEFIT.map((row) => {
+                const maxYr = 22;
+                const fit = classifyTimeToBenefit(
+                  lifeExp,
+                  row.pointYears,
+                  row.ciLowYears,
+                  row.ciHighYears,
+                );
+                const pointPct = (row.pointYears / maxYr) * 100;
+                const lowPct = row.ciLowYears !== undefined ? (row.ciLowYears / maxYr) * 100 : null;
+                const highPct =
+                  row.ciHighYears !== undefined ? (row.ciHighYears / maxYr) * 100 : null;
+
+                const tone =
+                  fit === 'fits'
+                    ? 'var(--viridian)'
+                    : fit === 'borderline'
+                      ? 'var(--ochre)'
+                      : 'var(--ink-muted)';
+
+                return (
+                  <div
+                    key={row.treatment.en}
+                    className={`space-y-1.5 transition-opacity ${
+                      fit === 'unlikely' ? 'opacity-55' : 'opacity-100'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                      <span className="font-semibold text-[var(--ink)]">
+                        {t(row.treatment, lang)}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-[11px]" style={{ color: tone }}>
+                          {t(row.displayLabel, lang)}
+                        </span>
+                        <span
+                          className={
+                            fit === 'fits'
+                              ? 'stamp-viridian'
+                              : fit === 'borderline'
+                                ? 'stamp-ochre'
+                                : 'stamp-neutral'
+                          }
+                        >
+                          {fit === 'fits'
+                            ? lang === 'zh'
+                              ? '匹配'
+                              : 'Fits'
+                            : fit === 'borderline'
+                              ? lang === 'zh'
+                                ? '偏好决定'
+                                : 'Discuss'
+                              : lang === 'zh'
+                                ? '短于获益期'
+                                : 'Too short'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="relative h-3.5 rounded-full bg-[var(--paper-deep)]">
+                      {lowPct !== null && highPct !== null && (
+                        <div
+                          className="absolute top-1 h-1.5 rounded-full opacity-45"
+                          style={{
+                            left: `${Math.min(100, lowPct)}%`,
+                            width: `${Math.max(1.5, Math.min(100, highPct) - lowPct)}%`,
+                            backgroundColor: tone,
+                          }}
+                        />
+                      )}
                       <div
-                        className="absolute top-1.5 h-1 rounded-full bg-[var(--accent)]/45"
-                        style={{
-                          left: `${Math.min(100, lowPct)}%`,
-                          width: `${Math.max(1.5, Math.min(100, highPct) - lowPct)}%`,
-                        }}
+                        className="absolute top-0.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-[var(--folio)]"
+                        style={{ left: `${Math.min(99, pointPct)}%`, backgroundColor: tone }}
                       />
-                    )}
-                    <div
-                      className="absolute top-0.5 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-[var(--surface)] bg-[var(--accent)]"
-                      style={{ left: `${Math.min(99, pointPct)}%` }}
-                    />
+                    </div>
+
+                    <div className="flex flex-wrap justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
+                      <span>{t(row.endpoint, lang)}</span>
+                      {row.url && (
+                        <a
+                          href={row.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--slate)] hover:underline"
+                        >
+                          {row.source}
+                          <ExternalLink className="h-2.5 w-2.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
-                    <span>{t(row.endpoint, lang)}</span>
-                    {row.url && (
-                      <a
-                        href={row.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--info)] hover:underline"
-                      >
-                        {row.source}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       )}

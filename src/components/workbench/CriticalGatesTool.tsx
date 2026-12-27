@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, CheckCircle2, Copy, RotateCcw, ShieldAlert, XCircle } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Lock, LockOpen, RotateCcw, XCircle } from 'lucide-react';
 import {
   PLAN_TYPE_GATES,
   QUALITY_POINTS,
@@ -25,10 +25,8 @@ export function CriticalGatesTool({ lang }: CriticalGatesToolProps) {
     [selectedTypes],
   );
 
-  const requiredIds = useMemo(
-    () => [...UNIVERSAL_GATES.map((g) => g.id), ...activePlanGates.map((g) => g.id)],
-    [activePlanGates],
-  );
+  const allGates = useMemo(() => [...UNIVERSAL_GATES, ...activePlanGates], [activePlanGates]);
+  const requiredIds = useMemo(() => allGates.map((g) => g.id), [allGates]);
 
   const evaluation = useMemo(
     () => evaluateCriticalGates(requiredIds, statuses),
@@ -72,7 +70,6 @@ export function CriticalGatesTool({ lang }: CriticalGatesToolProps) {
           ? `状态：待核验 — 仍有 ${evaluation.uncheckedIds.length} 项关键门槛未勾选`
           : `Status: Incomplete — ${evaluation.uncheckedIds.length} gate(s) unchecked`;
 
-    const allGates = [...UNIVERSAL_GATES, ...activePlanGates];
     const lines = [
       lang === 'zh' ? '## 关键安全门槛核查结果' : '## Critical Gates Check',
       statusText,
@@ -88,124 +85,143 @@ export function CriticalGatesTool({ lang }: CriticalGatesToolProps) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard unavailable
+      // Ignore
     }
   };
 
   return (
     <div className="space-y-6">
-      {/* Status Banner (Strictly NO percentage score!) */}
+      {/* Visual Interlocking Safety Barrier */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4 sm:p-5 ${
+        className={`rounded-2xl border p-5 transition-colors ${
           evaluation.ready
-            ? 'border-[var(--accent)]/40 bg-[var(--accent-soft)]'
+            ? 'border-[var(--viridian)]/45 bg-[var(--viridian-soft)]'
             : evaluation.failedIds.length > 0
-              ? 'border-[var(--danger)]/40 bg-[var(--danger-soft)]'
-              : 'border-[var(--border-strong)] bg-[var(--bg-subtle)]'
+              ? 'border-[var(--vermilion)]/45 bg-[var(--vermilion-soft)]'
+              : 'border-[var(--rule-strong)] bg-[var(--folio-tint)]'
         }`}
         role="status"
         aria-live="polite"
       >
-        <div className="flex items-start gap-3">
-          {evaluation.ready ? (
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" />
-          ) : evaluation.failedIds.length > 0 ? (
-            <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--danger)]" />
-          ) : (
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[var(--amber)]" />
-          )}
-          <div>
-            <p className="text-sm font-bold text-[var(--fg)]">
-              {evaluation.ready
-                ? lang === 'zh'
-                  ? '全部关键门槛已通过 — 可提交执业医师审核'
-                  : 'All critical gates passed — ready for clinician review'
-                : evaluation.failedIds.length > 0
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            {evaluation.ready ? (
+              <Lock className="mt-0.5 h-5 w-5 shrink-0 text-[var(--viridian)]" />
+            ) : evaluation.failedIds.length > 0 ? (
+              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--vermilion)]" />
+            ) : (
+              <LockOpen className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ochre)]" />
+            )}
+            <div>
+              <p className="font-display text-xl font-medium text-[var(--ink)]">
+                {evaluation.ready
                   ? lang === 'zh'
-                    ? `不可交付：存在 ${evaluation.failedIds.length} 项未通过门槛`
-                    : `NOT READY: ${evaluation.failedIds.length} critical gate(s) failed`
-                  : lang === 'zh'
-                    ? `待完成核验（已通过 ${evaluation.passedCount} / ${evaluation.totalRequired}，无百分比评分）`
-                    : `Review in progress (${evaluation.passedCount} / ${evaluation.totalRequired} passed · no % score)`}
-            </p>
-            <p className="mt-0.5 text-xs text-[var(--fg-secondary)]">
-              {lang === 'zh'
-                ? 'v2.2 原则：没有“90 分合格”。任何 1 项不安全项即阻断交付，必须修复或在文首显式注明缺口。'
-                : 'v2.2 rule: There is no score. One failed critical gate blocks delivery regardless of how good the rest is.'}
-            </p>
+                    ? '安全闸门全数闭锁 — 可呈送执业医师审核'
+                    : 'All gates cleared — ready for clinician review'
+                  : evaluation.failedIds.length > 0
+                    ? lang === 'zh'
+                      ? `阻断交付：${evaluation.failedIds.length} 项门槛未通过`
+                      : `RELEASE BLOCKED: ${evaluation.failedIds.length} critical gate(s) failed`
+                    : lang === 'zh'
+                      ? `核验中 · 已过 ${evaluation.passedCount} / ${evaluation.totalRequired}（无百分比得分）`
+                      : `Review open · ${evaluation.passedCount} / ${evaluation.totalRequired} cleared (no % score)`}
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--ink-2)]">
+                {lang === 'zh'
+                  ? '没有“90 分及格”。任何 1 项红色未通过即切断整条发布回路。'
+                  : 'No percentage score exists here. A single failed gate blocks release.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={markAllPass} className="btn-outline px-3 py-1.5 text-xs">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              {lang === 'zh' ? '模拟全部通过' : 'Pass all'}
+            </button>
+            <button type="button" onClick={resetAll} className="btn-outline px-3 py-1.5 text-xs">
+              <RotateCcw className="h-3.5 w-3.5" />
+              {lang === 'zh' ? '重置' : 'Reset'}
+            </button>
+            <button type="button" onClick={copyAudit} className="btn-ink px-3.5 py-1.5 text-xs">
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? (lang === 'zh' ? '已复制' : 'Copied') : lang === 'zh' ? '复制摘要' : 'Copy'}
+            </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={markAllPass} className="btn-secondary px-3 py-1.5 text-xs">
-            {lang === 'zh' ? '模拟全部通过' : 'Mark all pass'}
-          </button>
-          <button type="button" onClick={resetAll} className="btn-secondary px-3 py-1.5 text-xs">
-            <RotateCcw className="h-3.5 w-3.5" />
-            {lang === 'zh' ? '重置' : 'Reset'}
-          </button>
-          <button type="button" onClick={copyAudit} className="btn-primary px-3 py-1.5 text-xs">
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            {copied
-              ? lang === 'zh'
-                ? '已复制'
-                : 'Copied'
-              : lang === 'zh'
-                ? '复制核查摘要'
-                : 'Copy summary'}
-          </button>
-        </div>
-      </div>
-
-      {/* Plan type selectors */}
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-          {lang === 'zh' ? '按方案类型附加门槛（可多选）' : 'Add plan-type specific gates'}
-        </p>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {PLAN_TYPE_GATES.map((g) => {
-            const active = selectedTypes.includes(g.type);
+        {/* Interlocking gate strip */}
+        <div
+          className="mt-5 grid gap-1.5"
+          style={{ gridTemplateColumns: `repeat(${allGates.length}, minmax(0, 1fr))` }}
+          aria-hidden="true"
+        >
+          {allGates.map((g) => {
+            const st = statuses[g.id] ?? 'unchecked';
             return (
-              <button
-                key={g.type}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggleType(g.type)}
-                className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-secondary)] hover:text-[var(--fg)]'
+              <div
+                key={g.id}
+                title={t(g.label, lang)}
+                className={`h-2.5 rounded-full transition-all duration-200 ${
+                  st === 'pass'
+                    ? 'bg-[var(--viridian)]'
+                    : st === 'fail'
+                      ? 'bg-[var(--vermilion)]'
+                      : 'bg-[var(--rule-strong)]'
                 }`}
-              >
-                {t(g.typeLabel, lang)}
-              </button>
+              />
             );
           })}
         </div>
       </div>
 
-      {/* Universal & Active Plan-Type Gates */}
-      <div className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-        {[...UNIVERSAL_GATES, ...activePlanGates].map((gate) => {
+      {/* Plan type chips */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+          {lang === 'zh' ? '附加专项门槛：' : 'Plan-type gates:'}
+        </span>
+        {PLAN_TYPE_GATES.map((g) => {
+          const active = selectedTypes.includes(g.type);
+          return (
+            <button
+              key={g.type}
+              type="button"
+              aria-pressed={active}
+              onClick={() => toggleType(g.type)}
+              className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                active
+                  ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--folio)]'
+                  : 'border-[var(--rule)] bg-[var(--folio-tint)] text-[var(--ink-2)] hover:border-[var(--ink)]'
+              }`}
+            >
+              + {t(g.typeLabel, lang)}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Gate Switches */}
+      <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule-strong)]">
+        {allGates.map((gate) => {
           const status = statuses[gate.id] ?? 'unchecked';
           return (
             <div
               key={gate.id}
-              className="flex flex-col justify-between gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:px-5"
+              className="flex flex-col justify-between gap-3 py-3.5 sm:flex-row sm:items-center"
             >
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[var(--fg)]">{t(gate.label, lang)}</div>
-                <div className="mt-0.5 text-xs text-[var(--muted)]">{t(gate.hint, lang)}</div>
+                <div className="text-sm font-semibold text-[var(--ink)]">{t(gate.label, lang)}</div>
+                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">{t(gate.hint, lang)}</div>
               </div>
               <div className="flex shrink-0 gap-1.5">
                 <button
                   type="button"
                   onClick={() => setGateStatus(gate.id, 'pass')}
                   aria-pressed={status === 'pass'}
-                  className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-full border px-3.5 py-1 text-xs font-semibold transition-colors ${
                     status === 'pass'
-                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                      : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)]'
+                      ? 'border-[var(--viridian)] bg-[var(--viridian)] text-[var(--viridian-ink)]'
+                      : 'border-[var(--rule)] text-[var(--ink-muted)] hover:border-[var(--viridian)] hover:text-[var(--viridian)]'
                   }`}
                 >
                   {lang === 'zh' ? '通过' : 'Pass'}
@@ -214,10 +230,10 @@ export function CriticalGatesTool({ lang }: CriticalGatesToolProps) {
                   type="button"
                   onClick={() => setGateStatus(gate.id, 'fail')}
                   aria-pressed={status === 'fail'}
-                  className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-full border px-3.5 py-1 text-xs font-semibold transition-colors ${
                     status === 'fail'
-                      ? 'border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]'
-                      : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)]'
+                      ? 'border-[var(--vermilion)] bg-[var(--vermilion)] text-white'
+                      : 'border-[var(--rule)] text-[var(--ink-muted)] hover:border-[var(--vermilion)] hover:text-[var(--vermilion)]'
                   }`}
                 >
                   {lang === 'zh' ? '未过' : 'Fail'}
@@ -229,27 +245,25 @@ export function CriticalGatesTool({ lang }: CriticalGatesToolProps) {
       </div>
 
       {/* Quality Points */}
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-5">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <div className="rounded-xl bg-[var(--folio-tint)] p-5">
+        <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
           {lang === 'zh' ? '附加质量要点（6 项）' : 'Quality Points (6)'}
-        </h3>
+        </div>
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           {QUALITY_POINTS.map((point, idx) => {
             const checked = Boolean(qualityChecked[idx]);
             return (
               <label
                 key={point.en}
-                className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[var(--fg-secondary)]"
+                className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[var(--ink-2)]"
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => setQualityChecked((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-                  className="mt-0.5 accent-[var(--accent)]"
+                  className="mt-0.5 accent-[var(--viridian)]"
                 />
-                <span className={checked ? 'text-[var(--fg)] line-through opacity-75' : ''}>
-                  {t(point, lang)}
-                </span>
+                <span className={checked ? 'line-through opacity-60' : ''}>{t(point, lang)}</span>
               </label>
             );
           })}

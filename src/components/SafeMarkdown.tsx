@@ -6,7 +6,6 @@ interface SafeMarkdownProps {
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
-  // Handles **bold**, `code`, and [label](url) safely without innerHTML
   const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\)|\*[^*]+\*)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -20,7 +19,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     const key = `${keyPrefix}-${tokenIdx++}`;
     if (token.startsWith('**') && token.endsWith('**')) {
       nodes.push(
-        <strong key={key} className="font-semibold text-[var(--fg)]">
+        <strong key={key} className="font-semibold text-[var(--ink)]">
           {token.slice(2, -2)}
         </strong>,
       );
@@ -28,7 +27,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <code
           key={key}
-          className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--accent)]"
+          className="rounded bg-[var(--paper-deep)] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--viridian)]"
         >
           {token.slice(1, -1)}
         </code>,
@@ -42,7 +41,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
             href={linkMatch[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[var(--accent)] underline underline-offset-2 hover:opacity-80"
+            className="text-[var(--viridian)] underline decoration-[var(--viridian)]/40 underline-offset-2 hover:decoration-[var(--viridian)]"
           >
             {linkMatch[1]}
           </a>,
@@ -52,7 +51,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       }
     } else if (token.startsWith('*') && token.endsWith('*')) {
       nodes.push(
-        <em key={key} className="italic text-[var(--muted)]">
+        <em key={key} className="italic text-[var(--ink-muted)]">
           {token.slice(1, -1)}
         </em>,
       );
@@ -75,9 +74,6 @@ function splitTableRow(line: string): string[] {
     .map((cell) => cell.trim());
 }
 
-/**
- * Strips YAML frontmatter from SKILL.md for cleaner preview rendering.
- */
 function stripFrontmatter(md: string): { frontmatter: string | null; body: string } {
   const normalized = md.replace(/\r\n/g, '\n');
   if (!normalized.startsWith('---\n')) {
@@ -102,7 +98,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
     elements.push(
       <pre
         key="frontmatter"
-        className="mb-5 whitespace-pre-wrap break-words rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3.5 font-mono text-xs leading-relaxed text-[var(--muted)]"
+        className="mb-6 whitespace-pre-wrap break-words rounded-xl border border-[var(--rule)] bg-[var(--folio-tint)] p-4 font-mono text-xs leading-relaxed text-[var(--ink-muted)]"
       >
         {frontmatter}
       </pre>,
@@ -113,23 +109,21 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
   let blockKey = 0;
 
   while (i < lines.length) {
-    const rawLine = lines[i] ?? '';
-    const line = rawLine.trimEnd();
-
+    const line = (lines[i] ?? '').trimEnd();
     if (!line.trim()) {
       i += 1;
       continue;
     }
 
     if (/^---+$/.test(line.trim())) {
-      elements.push(<hr key={`hr-${blockKey++}`} className="my-5 border-[var(--border)]" />);
+      elements.push(<hr key={`hr-${blockKey++}`} className="my-6 border-[var(--rule-strong)]" />);
       i += 1;
       continue;
     }
 
     if (line.startsWith('### ')) {
       elements.push(
-        <h4 key={`h4-${blockKey++}`} className="mt-6 mb-2 text-sm font-bold text-[var(--fg)]">
+        <h4 key={`h4-${blockKey++}`} className="mt-6 mb-2 text-sm font-bold text-[var(--ink)]">
           {renderInline(line.slice(4), `h4-${blockKey}`)}
         </h4>,
       );
@@ -141,7 +135,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       elements.push(
         <h3
           key={`h3-${blockKey++}`}
-          className="mt-7 mb-2.5 border-b border-[var(--border)] pb-1.5 text-base font-bold text-[var(--fg)]"
+          className="font-display mt-7 mb-2.5 border-b border-[var(--rule)] pb-1.5 text-xl font-medium text-[var(--ink)]"
         >
           {renderInline(line.slice(3), `h3-${blockKey}`)}
         </h3>,
@@ -154,7 +148,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       elements.push(
         <h2
           key={`h2-${blockKey++}`}
-          className="mt-2 mb-3 text-xl font-bold tracking-tight text-[var(--fg)]"
+          className="font-display mt-1 mb-3 text-2xl font-medium tracking-tight text-[var(--ink)]"
         >
           {renderInline(line.slice(2), `h2-${blockKey}`)}
         </h2>,
@@ -172,7 +166,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       elements.push(
         <blockquote
           key={`bq-${blockKey++}`}
-          className="my-4 rounded-r-lg border-l-2 border-[var(--accent)] bg-[var(--bg-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--fg-secondary)]"
+          className="my-4 border-l-2 border-[var(--viridian)] bg-[var(--folio-tint)] px-4 py-3 text-xs leading-relaxed text-[var(--ink-2)]"
         >
           {quoteLines.map((ql, idx) => (
             <p key={idx} className={idx > 0 ? 'mt-1' : ''}>
@@ -184,7 +178,6 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       continue;
     }
 
-    // Markdown table
     if (
       line.trim().startsWith('|') &&
       i + 1 < lines.length &&
@@ -201,9 +194,9 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       elements.push(
         <div
           key={`tbl-${tblKey}`}
-          className="my-4 overflow-x-auto rounded-lg border border-[var(--border)]"
+          className="my-4 overflow-x-auto rounded-xl border border-[var(--rule)]"
         >
-          <table className="clinical-table text-xs">
+          <table className="monograph-table text-xs">
             <thead>
               <tr>
                 {headers.map((h, ci) => (
@@ -226,7 +219,6 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       continue;
     }
 
-    // Bullet list
     if (/^[-*] /.test(line.trim())) {
       const items: string[] = [];
       while (i < lines.length && /^[-*] /.test((lines[i] ?? '').trim())) {
@@ -237,7 +229,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       elements.push(
         <ul
           key={`ul-${ulKey}`}
-          className="my-3 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-[13px]"
+          className="my-3 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-[var(--ink-2)] sm:text-[13px]"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item, `li-${ulKey}-${idx}`)}</li>
@@ -247,7 +239,6 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       continue;
     }
 
-    // Ordered list
     if (/^\d+\. /.test(line.trim())) {
       const items: string[] = [];
       while (i < lines.length && /^\d+\. /.test((lines[i] ?? '').trim())) {
@@ -258,7 +249,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       elements.push(
         <ol
           key={`ol-${olKey}`}
-          className="my-3 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-[13px]"
+          className="my-3 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-[var(--ink-2)] sm:text-[13px]"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item, `oli-${olKey}-${idx}`)}</li>
@@ -268,11 +259,10 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
       continue;
     }
 
-    // Paragraph
     elements.push(
       <p
         key={`p-${blockKey++}`}
-        className="my-2.5 text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-[13px]"
+        className="my-2.5 text-xs leading-relaxed text-[var(--ink-2)] sm:text-[13px]"
       >
         {renderInline(line.trim(), `p-${blockKey}`)}
       </p>,

@@ -221,3 +221,53 @@ export function scanSafeHarborText(text: string): SafeHarborFinding[] {
 
   return findings.sort((a, b) => a.index - b.index);
 }
+
+export type HorizonFit = 'fits' | 'borderline' | 'unlikely';
+
+/**
+ * Compares estimated life expectancy against a treatment's time-to-benefit (and 95% CI when available).
+ */
+export function classifyTimeToBenefit(
+  lifeExpectancyYears: number,
+  pointYears: number,
+  ciLowYears?: number,
+  ciHighYears?: number,
+): HorizonFit {
+  const low = ciLowYears ?? pointYears * 0.75;
+  const high = ciHighYears ?? pointYears * 1.25;
+  if (lifeExpectancyYears >= high) return 'fits';
+  if (lifeExpectancyYears <= low) return 'unlikely';
+  return 'borderline';
+}
+
+export interface SafeHarborSegment {
+  text: string;
+  ruleId?: SafeHarborRuleId;
+}
+
+/**
+ * Splits text into plain and highlighted segments for non-overlapping inline preview.
+ */
+export function segmentSafeHarborText(
+  text: string,
+  findings: SafeHarborFinding[],
+): SafeHarborSegment[] {
+  if (findings.length === 0) return [{ text }];
+  const sorted = [...findings].sort((a, b) => a.index - b.index || b.match.length - a.match.length);
+  const segments: SafeHarborSegment[] = [];
+  let cursor = 0;
+
+  for (const f of sorted) {
+    if (f.index < cursor) continue;
+    if (f.index > cursor) {
+      segments.push({ text: text.slice(cursor, f.index) });
+    }
+    segments.push({ text: f.match, ruleId: f.ruleId });
+    cursor = f.index + f.match.length;
+  }
+
+  if (cursor < text.length) {
+    segments.push({ text: text.slice(cursor) });
+  }
+  return segments;
+}

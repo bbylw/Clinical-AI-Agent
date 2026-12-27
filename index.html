@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clinical AI Agent v2.2 — 循证治疗方案工作流与安全门槛</title>
+    <title>Clinical AI Agent v2.2 — 循证治疗方案精密手稿与临床工作台</title>
     <meta
       name="description"
-      content="基于 Core GRADE (BMJ 2025)、GRADE Evidence-to-Decision 与 GRADE GPS (2026) 的循证治疗方案技能 v2.2.0。涵盖 2026-12-27 指南基线、关键安全门槛核查、绝对获益与危害计算、病日用药计划、围手术期方案与 HIPAA Safe Harbor 去标识化指南。"
+      content="基于 Core GRADE (BMJ 2025)、GRADE Evidence-to-Decision 与 GRADE GPS (2026) 的循证治疗方案技能 v2.2.0。交互式单页病历卡片演示、2026-12-27 指南观测站、零容忍安全门槛闸门、森林图、围术期时间轴与本地隐私脱敏透视镜。"
     />
-    <meta name="theme-color" content="#080d0b" />
+    <meta name="theme-color" content="#f4f1ea" />
     <meta property="og:title" content="Clinical AI Agent v2.2 — Evidence-Based Treatment Plans" />
     <meta
       property="og:description"
-      content="Short, individualized, evidence-based treatment plan drafts for clinician review. Live guideline checks, sourced ratings, absolute effects, medication safety, and critical gates."
+      content="An interactive precision clinical monograph for treatment-plans v2.2.0: live dual-audience folio preview, guideline observatory, visual clinical instruments, and single-source skill archive."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://clinical.ndjp.net/" />
@@ -20,31 +20,27 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1410'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%2334d399' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e241b'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%233dd9a3' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script>
       try {
         const storedTheme = localStorage.getItem('caa-theme');
-        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-        const theme =
-          storedTheme === 'light' || storedTheme === 'dark'
-            ? storedTheme
-            : prefersLight
-              ? 'light'
-              : 'dark';
+        const theme = storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : 'light';
         document.documentElement.setAttribute('data-theme', theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a100e' : '#f4f1ea');
         const storedLang = localStorage.getItem('caa-lang') || localStorage.getItem('lang');
         if (storedLang === 'en' || storedLang === 'zh') {
           document.documentElement.lang = storedLang === 'zh' ? 'zh-CN' : 'en';
         }
       } catch {
-        // Ignore storage errors in restricted contexts
+        // Ignore storage errors
       }
     </script>
   </head>

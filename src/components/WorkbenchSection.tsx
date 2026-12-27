@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Calculator, CalendarClock, Lock, ShieldCheck, Thermometer } from 'lucide-react';
 import type { Lang } from '../types/i18n';
 import { AbsoluteEffectsTool } from './workbench/AbsoluteEffectsTool';
@@ -7,51 +6,71 @@ import { SafeHarborTool } from './workbench/SafeHarborTool';
 import { SickDayTool } from './workbench/SickDayTool';
 import { SpecialtyReferenceTool } from './workbench/SpecialtyReferenceTool';
 
+export type WorkbenchTabKey = 'gates' | 'effects' | 'sickday' | 'specialty' | 'privacy';
+
 interface WorkbenchSectionProps {
   lang: Lang;
+  activeTab: WorkbenchTabKey;
+  onTabChange: (tab: WorkbenchTabKey) => void;
 }
 
-type ToolKey = 'gates' | 'effects' | 'sickday' | 'specialty' | 'privacy';
-
-const TABS: Array<{ key: ToolKey; zh: string; en: string; icon: typeof ShieldCheck }> = [
-  { key: 'gates', zh: '关键安全门槛', en: 'Critical Gates', icon: ShieldCheck },
-  { key: 'effects', zh: 'ARR / NNT 计算器', en: 'Absolute Effects', icon: Calculator },
-  { key: 'sickday', zh: '病日用药卡', en: 'Sick-Day Card', icon: Thermometer },
-  { key: 'specialty', zh: '围术期 / 疼痛 / 获益时间', en: 'Specialty & TTB', icon: CalendarClock },
-  { key: 'privacy', zh: 'Safe Harbor 自检', en: 'Safe Harbor', icon: Lock },
+const TABS: Array<{
+  key: WorkbenchTabKey;
+  num: string;
+  zh: string;
+  en: string;
+  icon: typeof ShieldCheck;
+}> = [
+  { key: 'gates', num: '01', zh: '关键安全闸门', en: 'Gate Barrier', icon: ShieldCheck },
+  { key: 'effects', num: '02', zh: '绝对效应阵列', en: 'ARR / NNT Studio', icon: Calculator },
+  { key: 'sickday', num: '03', zh: '可打印病日卡', en: 'Sick-Day Card', icon: Thermometer },
+  {
+    key: 'specialty',
+    num: '04',
+    zh: '围术期 / 森林图 / 获益期',
+    en: 'Specialty Lab',
+    icon: CalendarClock,
+  },
+  { key: 'privacy', num: '05', zh: '脱敏透视镜', en: 'Privacy Lens', icon: Lock },
 ];
 
-export function WorkbenchSection({ lang }: WorkbenchSectionProps) {
-  const [active, setActive] = useState<ToolKey>('gates');
-
+export function WorkbenchSection({ lang, activeTab, onTabChange }: WorkbenchSectionProps) {
   return (
-    <section id="workbench" className="hairline-t bg-[var(--bg-subtle)] py-20 sm:py-28">
+    <section id="workbench" className="hairline-t bg-[var(--paper-deep)]/55 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--accent)]">
-            {lang === 'zh' ? '04 · 交互式临床工作台' : '04 · Interactive Workbench'}
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--fg)] sm:text-4xl">
-            {lang === 'zh'
-              ? '纯浏览器端运行，直接落地 v2.2.0 规范'
-              : 'Client-side tools built directly from v2.2.0'}
+        <div className="max-w-3xl">
+          <span className="chapter-kicker">
+            {lang === 'zh' ? 'Chapter IV · 交互式临床仪器台' : 'Chapter IV · Clinical Instruments'}
+          </span>
+          <h2 className="font-display mt-4 text-3xl font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-5xl">
+            {lang === 'zh' ? (
+              <>
+                把规范变成<span className="italic text-[var(--viridian)]">可操作、可打印</span>
+                的桌面仪器
+              </>
+            ) : (
+              <>
+                Five tactile instruments built from{' '}
+                <span className="italic text-[var(--viridian)]">v2.2.0 evidence</span>
+              </>
+            )}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
             {lang === 'zh'
-              ? '所有计算与文本检查均在您的浏览器本地完成，不发送任何数据。仅用于合成示例演练与起草辅助，不替代临床判断或隐私审核。'
-              : 'Every calculator and scanner runs locally in your browser with zero network calls. Intended for synthetic examples and drafting support only.'}
+              ? '全部在浏览器本地运行，零外部网络上传。用于合成示例演练、医患沟通草稿与起草核查。'
+              : 'All five instruments execute 100% locally in your browser with zero data transmission.'}
           </p>
         </div>
 
-        <div className="surface-panel mt-10 overflow-hidden rounded-2xl">
+        <div className="instrument-plate mt-10 overflow-hidden rounded-2xl">
           <div
-            className="flex gap-1 overflow-x-auto border-b border-[var(--border)] bg-[var(--bg-subtle)] p-2"
+            className="flex gap-1 overflow-x-auto border-b border-[var(--rule)] bg-[var(--folio-tint)] p-2 no-print"
             role="tablist"
-            aria-label={lang === 'zh' ? '交互式工具' : 'Interactive tools'}
+            aria-label={lang === 'zh' ? '临床仪器' : 'Clinical instruments'}
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
-              const isActive = active === tab.key;
+              const isActive = activeTab === tab.key;
               return (
                 <button
                   key={tab.key}
@@ -60,14 +79,15 @@ export function WorkbenchSection({ lang }: WorkbenchSectionProps) {
                   role="tab"
                   aria-selected={isActive}
                   aria-controls={`wb-panel-${tab.key}`}
-                  onClick={() => setActive(tab.key)}
-                  className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors sm:text-[13px] ${
+                  onClick={() => onTabChange(tab.key)}
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold whitespace-nowrap transition-all sm:text-[13px] ${
                     isActive
-                      ? 'bg-[var(--surface)] text-[var(--accent)] shadow-sm ring-1 ring-[var(--border-strong)]'
-                      : 'text-[var(--muted)] hover:bg-[var(--surface)]/50 hover:text-[var(--fg)]'
+                      ? 'bg-[var(--ink)] text-[var(--folio)] shadow-sm'
+                      : 'text-[var(--ink-muted)] hover:bg-[var(--folio)] hover:text-[var(--ink)]'
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="font-mono text-[10px] opacity-65">{tab.num}</span>
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
                   {lang === 'zh' ? tab.zh : tab.en}
                 </button>
               );
@@ -75,16 +95,17 @@ export function WorkbenchSection({ lang }: WorkbenchSectionProps) {
           </div>
 
           <div
-            id={`wb-panel-${active}`}
+            key={activeTab}
+            id={`wb-panel-${activeTab}`}
             role="tabpanel"
-            aria-labelledby={`wb-tab-${active}`}
-            className="p-5 sm:p-8"
+            aria-labelledby={`wb-tab-${activeTab}`}
+            className="folio-enter p-5 sm:p-8"
           >
-            {active === 'gates' && <CriticalGatesTool lang={lang} />}
-            {active === 'effects' && <AbsoluteEffectsTool lang={lang} />}
-            {active === 'sickday' && <SickDayTool lang={lang} />}
-            {active === 'specialty' && <SpecialtyReferenceTool lang={lang} />}
-            {active === 'privacy' && <SafeHarborTool lang={lang} />}
+            {activeTab === 'gates' && <CriticalGatesTool lang={lang} />}
+            {activeTab === 'effects' && <AbsoluteEffectsTool lang={lang} />}
+            {activeTab === 'sickday' && <SickDayTool lang={lang} />}
+            {activeTab === 'specialty' && <SpecialtyReferenceTool lang={lang} />}
+            {activeTab === 'privacy' && <SafeHarborTool lang={lang} />}
           </div>
         </div>
       </div>

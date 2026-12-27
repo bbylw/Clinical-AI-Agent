@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
 import {
   calculateSharedDecisionEffects,
+  classifyTimeToBenefit,
   evaluateCriticalGates,
   scanSafeHarborText,
+  segmentSafeHarborText,
 } from './clinicalCalc';
 
 describe('calculateSharedDecisionEffects', () => {
@@ -123,5 +125,29 @@ describe('scanSafeHarborText', () => {
     expect(rules.has('age-over-89')).toBe(true);
     expect(rules.has('month-year')).toBe(true);
     expect(rules.has('mrn')).toBe(true);
+  });
+});
+
+describe('classifyTimeToBenefit', () => {
+  it('classifies life expectancy relative to point estimate and CI bounds', () => {
+    expect(classifyTimeToBenefit(10, 2.5, 1.7, 3.4)).toBe('fits');
+    expect(classifyTimeToBenefit(2.5, 2.5, 1.7, 3.4)).toBe('borderline');
+    expect(classifyTimeToBenefit(1.2, 2.5, 1.7, 3.4)).toBe('unlikely');
+  });
+
+  it('uses symmetric fallback window when CI is absent', () => {
+    expect(classifyTimeToBenefit(12, 8)).toBe('fits');
+    expect(classifyTimeToBenefit(8, 8)).toBe('borderline');
+    expect(classifyTimeToBenefit(4, 8)).toBe('unlikely');
+  });
+});
+
+describe('segmentSafeHarborText', () => {
+  it('splits text into non-overlapping highlighted and plain segments', () => {
+    const text = 'Seen 2026-04-12, email a@b.com.';
+    const findings = scanSafeHarborText(text);
+    const segments = segmentSafeHarborText(text, findings);
+    expect(segments.map((s) => s.text).join('')).toBe(text);
+    expect(segments.filter((s) => s.ruleId).map((s) => s.ruleId)).toEqual(['exact-date', 'email']);
   });
 });
